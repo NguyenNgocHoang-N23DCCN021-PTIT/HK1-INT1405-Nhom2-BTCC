@@ -42,6 +42,6 @@
      python main.py
      ```
 
-- **Ảnh chụp màn hình của chương trình bài tập sinh viên đã chạy**:
+- **Ảnh chụp minh chứng màn hình của chương trình bài tập sinh viên đã chạy**:
 
 ![Ảnh chụp màn hình chạy chương trình Chương 1](screenshots/run_output.png)
