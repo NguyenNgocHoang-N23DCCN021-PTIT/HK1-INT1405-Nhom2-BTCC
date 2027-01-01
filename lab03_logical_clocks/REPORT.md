@@ -4,7 +4,7 @@
 - **Bài giảng tham chiếu**: `Lecture 03: Time, Physical Clocks, and Clock Synchronization (Lect03_time_and_synchronization.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
-- **Bản Word chuẩn in ấn**: `REPORT_Lab03.docx`
+- **Bản PDF chuẩn in ấn**: [REPORT_Lab03.pdf](REPORT_Lab03.pdf)
 
 ---
 

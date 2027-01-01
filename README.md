@@ -19,12 +19,12 @@ Kính mời Thầy bấm trực tiếp vào từng thư mục chương để xem
 
 | Chương | Tên bài tập | Thư mục bài tập (mở để xem đầy đủ Phần B) | Nội dung chính bên trong thư mục |
 |---|---|---|---|
-| **Chương 01** | Client-Server Form-Validation Split Layout | [`lab01_latency_hiding/`](lab01_latency_hiding/) | `README.md` (mô tả, cài đặt, ảnh chạy), `server.py`, `client.py`, `main.py`, `sample_forms.json`, `test_lab01.py`, `REPORT_Lab01.docx`, `screenshots/run_output.png` |
-| **Chương 02** | Communication & Naming Lab (RPC / DNS) | [`lab02_rpc_dns_naming/`](lab02_rpc_dns_naming/) | `README.md` (mô tả, cài đặt, ảnh chạy), `rpc_stub.py`, `dns_resolver.py`, `dns_zones.json`, `main.py`, `test_lab02.py`, `REPORT_Lab02.docx`, `screenshots/run_output.png` |
-| **Chương 03** | Logical Clock Simulator (Lamport & Vector) | [`lab03_logical_clocks/`](lab03_logical_clocks/) | `README.md` (mô tả, cài đặt, ảnh chạy), `simulator.py`, `main.py`, `sample_events.json`, `test_lab03.py`, `REPORT_Lab03.docx`, `screenshots/run_output.png` |
-| **Chương 06** | Quorum-Based Key-Value Store (Gifford Voting) | [`lab06_quorum_voting/`](lab06_quorum_voting/) | `README.md` (mô tả, cài đặt, ảnh chạy), `quorum_store.py`, `main.py`, `sample_configs.json`, `test_lab06.py`, `REPORT_Lab06.docx`, `screenshots/run_output.png` |
-| **Chương 07** | Client-Centric Session Proxy Simulator | [`lab07_client_centric_proxy/`](lab07_client_centric_proxy/) | `README.md` (mô tả, cài đặt, ảnh chạy), `proxy_sim.py`, `main.py`, `sample_session.json`, `test_lab07.py`, `REPORT_Lab07.docx`, `screenshots/run_output.png` |
-| **Chương 12** | Distributed File System Simulator (NFS / HDFS) | [`lab12_dfs_nfs_hdfs/`](lab12_dfs_nfs_hdfs/) | `README.md` (mô tả, cài đặt, ảnh chạy), `dfs_sim.py`, `main.py`, `sample_files.json`, `datanodes/`, `test_lab12.py`, `REPORT_Lab12.docx`, `screenshots/run_output.png` |
+| **Chương 01** | Client-Server Form-Validation Split Layout | [`lab01_latency_hiding/`](lab01_latency_hiding/) | `README.md` (mô tả, cài đặt, ảnh chạy), `server.py`, `client.py`, `main.py`, `sample_forms.json`, `test_lab01.py`, `REPORT_Lab01.pdf`, `screenshots/run_output.png` |
+| **Chương 02** | Communication & Naming Lab (RPC / DNS) | [`lab02_rpc_dns_naming/`](lab02_rpc_dns_naming/) | `README.md` (mô tả, cài đặt, ảnh chạy), `rpc_stub.py`, `dns_resolver.py`, `dns_zones.json`, `main.py`, `test_lab02.py`, `REPORT_Lab02.pdf`, `screenshots/run_output.png` |
+| **Chương 03** | Logical Clock Simulator (Lamport & Vector) | [`lab03_logical_clocks/`](lab03_logical_clocks/) | `README.md` (mô tả, cài đặt, ảnh chạy), `simulator.py`, `main.py`, `sample_events.json`, `test_lab03.py`, `REPORT_Lab03.pdf`, `screenshots/run_output.png` |
+| **Chương 06** | Quorum-Based Key-Value Store (Gifford Voting) | [`lab06_quorum_voting/`](lab06_quorum_voting/) | `README.md` (mô tả, cài đặt, ảnh chạy), `quorum_store.py`, `main.py`, `sample_configs.json`, `test_lab06.py`, `REPORT_Lab06.pdf`, `screenshots/run_output.png` |
+| **Chương 07** | Client-Centric Session Proxy Simulator | [`lab07_client_centric_proxy/`](lab07_client_centric_proxy/) | `README.md` (mô tả, cài đặt, ảnh chạy), `proxy_sim.py`, `main.py`, `sample_session.json`, `test_lab07.py`, `REPORT_Lab07.pdf`, `screenshots/run_output.png` |
+| **Chương 12** | Distributed File System Simulator (NFS / HDFS) | [`lab12_dfs_nfs_hdfs/`](lab12_dfs_nfs_hdfs/) | `README.md` (mô tả, cài đặt, ảnh chạy), `dfs_sim.py`, `main.py`, `sample_files.json`, `datanodes/`, `test_lab12.py`, `REPORT_Lab12.pdf`, `screenshots/run_output.png` |
 
 ---
 
@@ -35,4 +35,4 @@ Khi vào bất kỳ thư mục chương nào ở bảng trên, Thầy sẽ thấ
 - **`README.md`**: Hiển thị trực tiếp ngay khi mở thư mục con — chứa đầy đủ **Phần (A)** và **Phần (B)** (thông tin trường/môn/SV, mô tả bài tập thuộc chương nào, tiêu chí chấm điểm, các bước cài đặt & lệnh chạy, hướng dẫn xem đầu ra đầy đủ và ảnh chụp minh chứng màn hình chương trình đã chạy).
 - **Mã nguồn (`*.py`) & Dữ liệu mẫu (`*.json`)**: Chương trình Python 3 chạy hoàn toàn độc lập trên giao diện Terminal (chỉ dùng thư viện chuẩn Python 3, không cần cài thêm gói ngoài) kèm bộ kiểm thử tự động `test_labXX.py`.
 - **Ảnh chụp màn hình (`screenshots/run_output.png`) & Nhật ký chạy (`sample_output.txt`)**: Minh chứng trực tiếp kết quả thực thi `--demo` và kết quả kiểm thử `unittest` (PASS 100%).
-- **Báo cáo thực hành (`REPORT_LabXX.docx`, `REPORT.md`) & Sơ đồ (`figures/`)**: Báo cáo phân tích lý thuyết, kiến trúc, số liệu thực nghiệm và bảng đối chiếu từng mốc tiêu chí chấm điểm.
+- **Báo cáo thực hành (`REPORT_LabXX.pdf`, `REPORT.md`) & Sơ đồ (`figures/`)**: Báo cáo phân tích lý thuyết, kiến trúc, số liệu thực nghiệm và bảng đối chiếu từng mốc tiêu chí chấm điểm.

@@ -4,7 +4,7 @@
 - **Bài giảng tham chiếu**: `Lecture 07: Consistency Models in Distributed Systems (Lect07_consistency_models.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
-- **Bản Word chuẩn in ấn**: `REPORT_Lab07.docx`
+- **Bản PDF chuẩn in ấn**: [REPORT_Lab07.pdf](REPORT_Lab07.pdf)
 
 ---
 

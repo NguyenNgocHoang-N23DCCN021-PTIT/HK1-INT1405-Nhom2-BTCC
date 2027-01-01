@@ -13,21 +13,21 @@
 
 - **Thông tin mô tả bài tập**:
   - **Thuộc chương**: Chương 06 (Lecture 06 — Quorum-Based Key-Value Store: Voting Rules)
-  - **Mô tả bài tập như đã giao**: Cài đặt và kiểm chứng hai bất đẳng thức biểu quyết Gifford Quorum (`NR + NW > N` và `NW > N/2`) cùng biểu quyết có trọng số trên kho Key-Value mô phỏng qua các cấu hình thiên đọc (Read-Heavy `1,5`), cân bằng (Balanced `3,3`), thiên ghi (Write-Heavy `4,3`), kiểm thử chịu lỗi sập nút và chứng minh đọc dữ liệu cũ với cấu hình sai (`2,2`). Sản phẩm gồm: mã nguồn, cấu hình mẫu (`sample_configs.json`), nhật ký console và báo cáo (`REPORT_Lab06.docx`, `REPORT.md`).
+  - **Mô tả bài tập như đã giao**: Cài đặt và kiểm chứng hai bất đẳng thức biểu quyết Gifford Quorum (`NR + NW > N` và `NW > N/2`) cùng biểu quyết có trọng số trên kho Key-Value mô phỏng qua các cấu hình thiên đọc (Read-Heavy `1,5`), cân bằng (Balanced `3,3`), thiên ghi (Write-Heavy `4,3`), kiểm thử chịu lỗi sập nút và chứng minh đọc dữ liệu cũ với cấu hình sai (`2,2`). Sản phẩm gồm: mã nguồn, cấu hình mẫu (`sample_configs.json`), nhật ký console và báo cáo (`REPORT_Lab06.pdf`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
     - [quorum_store.py](quorum_store.py) — Bộ kiểm tra bất đẳng thức Gifford Quorum, Weighted Voting và kho Key-Value mô phỏng
     - [sample_configs.json](sample_configs.json) — 6 hồ sơ cấu hình mẫu (Read-Heavy, Balanced, Write-Heavy, N=7 và cấu hình lỗi)
     - [main.py](main.py) — Chương trình chính kiểm chứng các cấu hình, chịu lỗi sập nút và chứng minh đọc cũ
     - [test_lab06.py](test_lab06.py) — Bộ 4 kiểm thử tự động unittest
     - [REPORT.md](REPORT.md) — Báo cáo chi tiết lý thuyết, kiến trúc & thực nghiệm (xem trực tiếp trên GitHub)
-    - [REPORT_Lab06.docx](REPORT_Lab06.docx) — Bản báo cáo Word chuẩn in ấn
+    - [REPORT_Lab06.pdf](REPORT_Lab06.pdf) — Bản báo cáo PDF chuẩn in ấn (xem trực tiếp trên GitHub)
     - [figures/](figures/) — 3 sơ đồ minh họa: [Hình 6.1](figures/fig0_theory.png) (lý thuyết), [Hình 6.2](figures/fig1_arch.png) (kiến trúc), [Hình 6.3](figures/fig2_metrics.png) (đánh giá)
     - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
     - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 
   **Bảng đối chiếu các tiêu chí của bài tập**:
 
-  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 6.1, Hình 6.2, Hình 6.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản Word [REPORT_Lab06.docx](REPORT_Lab06.docx). Xem nhanh từng sơ đồ: [Hình 6.1](figures/fig0_theory.png) · [Hình 6.2](figures/fig1_arch.png) · [Hình 6.3](figures/fig2_metrics.png).
+  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 6.1, Hình 6.2, Hình 6.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản PDF [REPORT_Lab06.pdf](REPORT_Lab06.pdf). Xem nhanh từng sơ đồ: [Hình 6.1](figures/fig0_theory.png) · [Hình 6.2](figures/fig1_arch.png) · [Hình 6.3](figures/fig2_metrics.png).
 
 | Mốc % & Tiêu chí chấm điểm | Cơ sở lý thuyết | Bằng chứng thực nghiệm |
 |---|---|---|

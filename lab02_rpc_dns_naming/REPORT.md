@@ -4,7 +4,7 @@
 - **Bài giảng tham chiếu**: `Lecture 02: Communication and Naming (Lect02_Distributed_Communication_and_Naming.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
-- **Bản Word chuẩn in ấn**: `REPORT_Lab02.docx`
+- **Bản PDF chuẩn in ấn**: [REPORT_Lab02.pdf](REPORT_Lab02.pdf)
 
 ---
 

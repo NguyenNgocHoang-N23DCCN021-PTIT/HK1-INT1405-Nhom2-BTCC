@@ -13,7 +13,7 @@
 
 - **Thông tin mô tả bài tập**:
   - **Thuộc chương**: Chương 01 (Lecture 01 — Client-Server Form-Validation Split Layout)
-  - **Mô tả bài tập như đã giao**: Thiết kế kiến trúc phân tách Client–Server đẩy kiểm tra hợp lệ biểu mẫu xuống phía Client nhằm ẩn độ trễ WAN (giảm số vòng truyền đồng bộ RTT), định nghĩa rõ ranh giới giao diện Client–Server và bảo đảm kiểm tra lại có thẩm quyền tại Server để chống giả mạo / trường hợp biên. Sản phẩm gồm: mã nguồn mô phỏng TCP Client–Server, dữ liệu mẫu (`sample_forms.json`), sơ đồ kiến trúc, lập luận ẩn độ trễ, báo cáo (`REPORT_Lab01.docx`, `REPORT.md`) và ảnh minh chứng.
+  - **Mô tả bài tập như đã giao**: Thiết kế kiến trúc phân tách Client–Server đẩy kiểm tra hợp lệ biểu mẫu xuống phía Client nhằm ẩn độ trễ WAN (giảm số vòng truyền đồng bộ RTT), định nghĩa rõ ranh giới giao diện Client–Server và bảo đảm kiểm tra lại có thẩm quyền tại Server để chống giả mạo / trường hợp biên. Sản phẩm gồm: mã nguồn mô phỏng TCP Client–Server, dữ liệu mẫu (`sample_forms.json`), sơ đồ kiến trúc, lập luận ẩn độ trễ, báo cáo (`REPORT_Lab01.pdf`, `REPORT.md`) và ảnh minh chứng.
   - **Tệp trong thư mục bài tập**:
     - [server.py](server.py) — TCP Server mô phỏng WAN RTT, cấp mã Validator (SHA-256) và kiểm tra lại có thẩm quyền
     - [client.py](client.py) — TCP Client nạp mã xác thực trong Sandbox cục bộ và gửi biểu mẫu
@@ -21,14 +21,14 @@
     - [test_lab01.py](test_lab01.py) — Bộ 4 kiểm thử tự động unittest
     - [sample_forms.json](sample_forms.json) — Dữ liệu mẫu gồm 10 biểu mẫu đăng ký và 4 ca giả mạo/biên
     - [REPORT.md](REPORT.md) — Báo cáo chi tiết lý thuyết, kiến trúc & thực nghiệm (xem trực tiếp trên GitHub)
-    - [REPORT_Lab01.docx](REPORT_Lab01.docx) — Bản báo cáo Word chuẩn in ấn
+    - [REPORT_Lab01.pdf](REPORT_Lab01.pdf) — Bản báo cáo PDF chuẩn in ấn (xem trực tiếp trên GitHub)
     - [figures/](figures/) — 3 sơ đồ minh họa: [Hình 1.1](figures/fig0_theory.png) (lý thuyết), [Hình 1.2](figures/fig1_arch.png) (kiến trúc), [Hình 1.3](figures/fig2_metrics.png) (đánh giá)
     - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
     - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 
   **Bảng đối chiếu các tiêu chí của bài tập**:
 
-  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 1.1, Hình 1.2, Hình 1.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản Word [REPORT_Lab01.docx](REPORT_Lab01.docx). Xem nhanh từng sơ đồ: [Hình 1.1](figures/fig0_theory.png) · [Hình 1.2](figures/fig1_arch.png) · [Hình 1.3](figures/fig2_metrics.png).
+  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 1.1, Hình 1.2, Hình 1.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản PDF [REPORT_Lab01.pdf](REPORT_Lab01.pdf). Xem nhanh từng sơ đồ: [Hình 1.1](figures/fig0_theory.png) · [Hình 1.2](figures/fig1_arch.png) · [Hình 1.3](figures/fig2_metrics.png).
 
 | Mốc % & Tiêu chí chấm điểm | Cơ sở lý thuyết | Bằng chứng thực nghiệm |
 |---|---|---|

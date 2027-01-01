@@ -4,7 +4,7 @@
 - **Bài giảng tham chiếu**: `Lecture 01: An Overview of Distributed Systems (Lect01_Overview.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
-- **Bản Word chuẩn in ấn**: `REPORT_Lab01.docx`
+- **Bản PDF chuẩn in ấn**: [REPORT_Lab01.pdf](REPORT_Lab01.pdf)
 
 ---
 

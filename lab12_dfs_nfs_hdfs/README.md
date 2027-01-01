@@ -13,7 +13,7 @@
 
 - **Thông tin mô tả bài tập**:
   - **Thuộc chương**: Chương 12 (Lecture 12 — Distributed File System: NFS/HDFS Simulator)
-  - **Mô tả bài tập như đã giao**: Xây dựng VFS/Metadata Server qua TCP Sockets và 3 Client triển khai NFS Opaque File Handle (`0x...`) kèm bảng tra cứu đường dẫn VFS, bộ đệm cục bộ theo ngữ nghĩa Close-to-Open có kiểm tra hết hạn TTL theo `mtime` và vô hiệu hóa cache, cùng phân mảnh khối HDFS nhân bản 2x trên 3 DataNode tự động tái nhân bản khôi phục khi `DataNode_2` gặp lỗi. Sản phẩm gồm: mã nguồn Server & Client, dữ liệu mẫu (`sample_files.json`), khối lưu trữ `datanodes/`, nhật ký RPC và báo cáo (`REPORT_Lab12.docx`, `REPORT.md`).
+  - **Mô tả bài tập như đã giao**: Xây dựng VFS/Metadata Server qua TCP Sockets và 3 Client triển khai NFS Opaque File Handle (`0x...`) kèm bảng tra cứu đường dẫn VFS, bộ đệm cục bộ theo ngữ nghĩa Close-to-Open có kiểm tra hết hạn TTL theo `mtime` và vô hiệu hóa cache, cùng phân mảnh khối HDFS nhân bản 2x trên 3 DataNode tự động tái nhân bản khôi phục khi `DataNode_2` gặp lỗi. Sản phẩm gồm: mã nguồn Server & Client, dữ liệu mẫu (`sample_files.json`), khối lưu trữ `datanodes/`, nhật ký RPC và báo cáo (`REPORT_Lab12.pdf`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
     - [dfs_sim.py](dfs_sim.py) — TCP VFS/Metadata Server (File Handle, HDFS 2x) và 3 NFSClient (Close-to-Open TTL)
     - [sample_files.json](sample_files.json) — Dữ liệu mẫu đường dẫn VFS, nội dung tệp, chu kỳ TTL và tham số phân mảnh HDFS
@@ -21,14 +21,14 @@
     - [test_lab12.py](test_lab12.py) — Bộ 2 kiểm thử tự động unittest
     - [datanodes/](datanodes/) — Thư mục chứa các khối dữ liệu HDFS nhân bản 2x thực tế trên đĩa
     - [REPORT.md](REPORT.md) — Báo cáo chi tiết lý thuyết, kiến trúc & thực nghiệm (xem trực tiếp trên GitHub)
-    - [REPORT_Lab12.docx](REPORT_Lab12.docx) — Bản báo cáo Word chuẩn in ấn
+    - [REPORT_Lab12.pdf](REPORT_Lab12.pdf) — Bản báo cáo PDF chuẩn in ấn (xem trực tiếp trên GitHub)
     - [figures/](figures/) — 3 sơ đồ minh họa: [Hình 12.1](figures/fig0_theory.png) (lý thuyết), [Hình 12.2](figures/fig1_arch.png) (kiến trúc), [Hình 12.3](figures/fig2_metrics.png) (đánh giá)
     - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
     - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 
   **Bảng đối chiếu các tiêu chí của bài tập**:
 
-  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 12.1, Hình 12.2, Hình 12.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản Word [REPORT_Lab12.docx](REPORT_Lab12.docx). Xem nhanh từng sơ đồ: [Hình 12.1](figures/fig0_theory.png) · [Hình 12.2](figures/fig1_arch.png) · [Hình 12.3](figures/fig2_metrics.png).
+  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 12.1, Hình 12.2, Hình 12.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản PDF [REPORT_Lab12.pdf](REPORT_Lab12.pdf). Xem nhanh từng sơ đồ: [Hình 12.1](figures/fig0_theory.png) · [Hình 12.2](figures/fig1_arch.png) · [Hình 12.3](figures/fig2_metrics.png).
 
 | Mốc % & Tiêu chí chấm điểm | Cơ sở lý thuyết | Bằng chứng thực nghiệm |
 |---|---|---|
