@@ -76,12 +76,12 @@ Nhật ký chạy thực tế trích từ sample_output.txt chứng minh Proxy n
 
 Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 07 [2]:
 
-| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
-|---|---|---|---|
-| 40% — Session Vector Tracking & Validation | Cặp vector V_read/V_write & phép so sánh thành phần C(S_k) ≥ V_req (Mục 2–3) [1], [3] | Hàm vec_gte() trong proxy_sim.py theo dõi chính xác (1,0,0), (1,1,0) & kiểm chuẩn (4,2) | Đạt |
-| 30% — Monotonic Reads & RYW Enforcement | Định nghĩa 4 đảm bảo hướng Client (Mục 2, Hình 7.1) [1], [3] | Cưỡng chế thành công RYW khi chuyển S1→S2 ('Alice') & Monotonic Reads S2→S3 ('Alice_v2') | Đạt |
-| 20% — Stale Replica Write-Set Recovery | Cơ chế tạm dừng đọc, kéo FETCH_WRITES & áp dụng nhân quả APPLY_WRITES (Mục 2) [3] | S2 tăng (0,0,0)→(1,0,0) & S3 tăng (0,0,0)→(1,1,0) trước khi trả kết quả (Hình 7.3) | Đạt |
-| 10% — Code Documentation & Design Report | Đánh đổi PACELC và liên hệ Cosmos DB / MongoDB Causal Sessions (Mục 2) [4] | Mã nguồn chú thích rõ, sample_session.json, Hình 7.2 & 2/2 unittest PASS | Đạt |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng |
+|---|---|---|
+| 40% — Session Vector Tracking & Validation | Cặp vector V_read/V_write & phép so sánh thành phần C(S_k) ≥ V_req (Mục 2–3) [1], [3] | Hàm vec_gte() trong proxy_sim.py theo dõi chính xác (1,0,0), (1,1,0) & kiểm chuẩn (4,2) |
+| 30% — Monotonic Reads & RYW Enforcement | Định nghĩa 4 đảm bảo hướng Client (Mục 2, Hình 7.1) [1], [3] | Cưỡng chế thành công RYW khi chuyển S1→S2 ('Alice') & Monotonic Reads S2→S3 ('Alice_v2') |
+| 20% — Stale Replica Write-Set Recovery | Cơ chế tạm dừng đọc, kéo FETCH_WRITES & áp dụng nhân quả APPLY_WRITES (Mục 2) [3] | S2 tăng (0,0,0)→(1,0,0) & S3 tăng (0,0,0)→(1,1,0) trước khi trả kết quả (Hình 7.3) |
+| 10% — Code Documentation & Design Report | Đánh đổi PACELC và liên hệ Cosmos DB / MongoDB Causal Sessions (Mục 2) [4] | Mã nguồn chú thích rõ, sample_session.json, Hình 7.2 & 2/2 unittest PASS |
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 7 (Sec. 7.3 Client-Centric Consistency Models, pp. 289–295, 315–317).

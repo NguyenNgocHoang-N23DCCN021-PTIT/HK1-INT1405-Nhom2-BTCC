@@ -82,12 +82,12 @@ Nhật ký Terminal trích từ sample_output.txt trình bày chuỗi sự kiệ
 
 Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 03 [2]:
 
-| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
-|---|---|---|---|
-| 25% — Lamport Clock Update Mechanics | Quy tắc tăng LC + 1 & max(LC, t) + 1 cho local/send/recv (Mục 2, Hình 3.1) [1], [3] | Phần A tăng chuẩn 1→5; Phần B đạt cuối P0=10, P1=11, P2=11 (Mục 5) | Đạt |
-| 35% — Vector Clock Merge Logic | Gộp cực đại từng chiều trên mảng 3 phần tử & đẳng cấu nhân quả (Mục 2–3) [1], [4] | Gộp [0,0,1] & [2,2,0] → [2,2,2]; Phần B ra [9,7,1], [7,10,8], [6,8,9] (Hình 3.3) | Đạt |
-| 20% — Concurrency Conflict Detection (||) | Điều kiện không so sánh được giữa hai Vector trước bước gộp (Mục 2–3) [4] | Phát hiện đúng [0,0,1]||[2,2,0], [2,1,3]||[2,2,2] và 9 CONFLICT trong Phần B | Đạt |
-| 20% — Code Quality & Logging Transparency | Truyền tin không chia sẻ bộ nhớ qua queue.Queue chống race condition (Mục 2) [1] | 3 luồng đồng bộ sạch, 37 dòng log minh bạch, sample_events.json & 3/3 unittest PASS | Đạt |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng |
+|---|---|---|
+| 25% — Lamport Clock Update Mechanics | Quy tắc tăng LC + 1 & max(LC, t) + 1 cho local/send/recv (Mục 2, Hình 3.1) [1], [3] | Phần A tăng chuẩn 1→5; Phần B đạt cuối P0=10, P1=11, P2=11 (Mục 5) |
+| 35% — Vector Clock Merge Logic | Gộp cực đại từng chiều trên mảng 3 phần tử & đẳng cấu nhân quả (Mục 2–3) [1], [4] | Gộp [0,0,1] & [2,2,0] → [2,2,2]; Phần B ra [9,7,1], [7,10,8], [6,8,9] (Hình 3.3) |
+| 20% — Concurrency Conflict Detection (||) | Điều kiện không so sánh được giữa hai Vector trước bước gộp (Mục 2–3) [4] | Phát hiện đúng [0,0,1]||[2,2,0], [2,1,3]||[2,2,2] và 9 CONFLICT trong Phần B |
+| 20% — Code Quality & Logging Transparency | Truyền tin không chia sẻ bộ nhớ qua queue.Queue chống race condition (Mục 2) [1] | 3 luồng đồng bộ sạch, 37 dòng log minh bạch, sample_events.json & 3/3 unittest PASS |
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 6 (Sec. 6.2 Logical Clocks, pp. 244–252).

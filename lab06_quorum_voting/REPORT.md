@@ -79,11 +79,11 @@ Nhật ký chạy thực tế trích từ sample_output.txt xác nhận 4 bướ
 
 Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 06 [2]:
 
-| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
-|---|---|---|---|
-| 45% — Gifford Quorum Inequality Validation | Hai bất đẳng thức NR+NW>N, NW>N/2 & Weighted Voting (Mục 2, Hình 6.1) [1], [3] | Kiểm chuẩn 6 hồ sơ sample_configs.json + Weighted [2,2,1,1,1]; chặn (2,2), (4,2) | Đạt |
-| 35% — Read/Write Configuration Tests | Cận chịu lỗi đọc N−NR, ghi N−NW và phân tích Read/Write-Heavy (Mục 2–3) [1] | Thực nghiệm Read-Heavy, Balanced, Write-Heavy, sập 1–3 nút & chứng minh đọc cũ (2,2) | Đạt |
-| 20% — Documentation & Trace Output | Tổng hợp đánh đổi độ trễ–sẵn sàng trong Cassandra/Chubby (Mục 2–3) [1], [2] | Log console 4 bước rõ ràng, Hình 6.2–6.3 & 4/4 unittest PASS | Đạt |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng |
+|---|---|---|
+| 45% — Gifford Quorum Inequality Validation | Hai bất đẳng thức NR+NW>N, NW>N/2 & Weighted Voting (Mục 2, Hình 6.1) [1], [3] | Kiểm chuẩn 6 hồ sơ sample_configs.json + Weighted [2,2,1,1,1]; chặn (2,2), (4,2) |
+| 35% — Read/Write Configuration Tests | Cận chịu lỗi đọc N−NR, ghi N−NW và phân tích Read/Write-Heavy (Mục 2–3) [1] | Thực nghiệm Read-Heavy, Balanced, Write-Heavy, sập 1–3 nút & chứng minh đọc cũ (2,2) |
+| 20% — Documentation & Trace Output | Tổng hợp đánh đổi độ trễ–sẵn sàng trong Cassandra/Chubby (Mục 2–3) [1], [2] | Log console 4 bước rõ ràng, Hình 6.2–6.3 & 4/4 unittest PASS |
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 7 (Sec. 7.5.3 Quorum-Based Protocols, pp. 311–313).

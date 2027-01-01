@@ -78,11 +78,11 @@ Nhật ký Terminal trích nguyên bản từ sample_output.txt xác nhận kế
 
 Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết lẫn báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 01 [2]:
 
-| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
-|---|---|---|---|
-| 40% — Architecture & Latency-Hiding Rationale | Cơ sở vật lý độ trễ WAN và nguyên lý đẩy kiểm tra xuống Client giảm vòng RTT (Mục 2, Hình 1.1) [1] | Giảm 10 → 4 RTT (−60%) và 1,104.76 → 442.68 ms (−59.9%, 2.50x) (Mục 5, Hình 1.3) | Đạt |
-| 35% — Client-Server Split & Interface Design | Ranh giới lọc cú pháp phi trạng thái (SHA-256) tại Client và lưu trữ có thẩm quyền tại Server (Mục 2–3) [1], [3] | Triển khai GET_VALIDATOR & REGISTER trong server.py, client.py; 7/7 lỗi chặn <0.02 ms (Hình 1.2) | Đạt |
-| 25% — Edge-Case & Security Considerations | Nguyên tắc Client không đáng tin cậy & bắt buộc Server thẩm định lại toàn diện (Mục 2–3) [1], [2] | 4/4 ca giả mạo & biên (bỏ qua Client, trùng tên, tuổi 12/121) bị chặn 100%; 4/4 unittest PASS | Đạt |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng |
+|---|---|---|
+| 40% — Architecture & Latency-Hiding Rationale | Cơ sở vật lý độ trễ WAN và nguyên lý đẩy kiểm tra xuống Client giảm vòng RTT (Mục 2, Hình 1.1) [1] | Giảm 10 → 4 RTT (−60%) và 1,104.76 → 442.68 ms (−59.9%, 2.50x) (Mục 5, Hình 1.3) |
+| 35% — Client-Server Split & Interface Design | Ranh giới lọc cú pháp phi trạng thái (SHA-256) tại Client và lưu trữ có thẩm quyền tại Server (Mục 2–3) [1], [3] | Triển khai GET_VALIDATOR & REGISTER trong server.py, client.py; 7/7 lỗi chặn <0.02 ms (Hình 1.2) |
+| 25% — Edge-Case & Security Considerations | Nguyên tắc Client không đáng tin cậy & bắt buộc Server thẩm định lại toàn diện (Mục 2–3) [1], [2] | 4/4 ca giả mạo & biên (bỏ qua Client, trùng tên, tuổi 12/121) bị chặn 100%; 4/4 unittest PASS |
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 1 (Sec. 1.2.4 Hiding Communication Latencies, Fig. 1-4, pp. 9–15) & Ch. 3 (Sec. 3.5.1, pp. 103–107).
