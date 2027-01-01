@@ -15,14 +15,14 @@
 
 ## 2. Cơ sở lý thuyết & Hình minh họa
 
-Giao thức biểu quyết Gifford cho phép hệ thống nhân bản duy trì nhất quán đọc–ghi mạnh mà không cần đồng bộ toàn bộ N bản sao. Hình 6.1 khái quát hai bất đẳng thức nền tảng và cận chịu lỗi tương ứng [1], [3]:
+Để minh họa trực quan nguyên lý Dirichlet bảo toàn nhất quán của giao thức biểu quyết Gifford, Hình 6.1 biểu diễn vùng giao thoa bắt buộc giữa tập ghi–đọc (W ∩ R) và giữa hai tập ghi (W₁ ∩ W₂) [1], [3]:
 
-![Hình 6.1: Nguyên lý hai bất đẳng thức biểu quyết Gifford và cận chịu lỗi N − N_R, N − N_W [1], [3].](figures/fig0_theory.png)
-*Hình 6.1: Nguyên lý hai bất đẳng thức biểu quyết Gifford và cận chịu lỗi N − N_R, N − N_W [1], [3].*
+![Hình 6.1: Nguyên lý giao thoa tập hợp của hai bất đẳng thức Gifford Quorum [1], [3].](figures/fig0_theory.png)
+*Hình 6.1: Nguyên lý giao thoa tập hợp của hai bất đẳng thức Gifford Quorum [1], [3].*
 
-- **Lý thuyết hai bất đẳng thức Gifford Quorum (45%): **Quy tắc 1 (N_R + N_W > N) bảo đảm mọi tập đọc luôn giao với tập ghi gần nhất tại ít nhất một nút giữ phiên bản mới nhất; Quy tắc 2 (N_W > N/2) ngăn hai phép ghi đồng thời đạt ngưỡng trên hai tập rời nhau gây xung đột ghi–ghi [1], [3]. Với biểu quyết có trọng số, quy tắc mở rộng thành V_R + V_W > V và V_W > V/2 [3].
-- **Lý thuyết cấu hình Đọc/Ghi & Cận chịu lỗi (35%): **Cấu hình hợp lệ chịu được tối đa N − N_R nút sập khi đọc và N − N_W nút sập khi ghi [1]. Cấu hình Read-Heavy (1,5) tối ưu đọc 1 nút (chịu 4 lỗi đọc) nhưng hy sinh toàn bộ khả năng chịu lỗi ghi (0 lỗi); Balanced (3,3) cân bằng tối ưu chịu 2 lỗi cho cả hai chiều; Write-Heavy (4,3) giữ tối thiểu N_W = 3 để bảo vệ ghi [1], [2].
-- **Lý thuyết đánh đổi thiết kế trong hệ thống thực (20%): **Điều chỉnh cặp (N_R, N_W) là đòn bẩy đánh đổi trực tiếp giữa độ trễ đọc, độ trễ ghi và tính sẵn sàng khi cụm có sự cố — được ứng dụng trong các mức nhất quán ONE, QUORUM, ALL của Apache Cassandra và cụm đa số 3/5 của Google Chubby [1], [2].
+- **Lý thuyết hai bất đẳng thức Gifford Quorum (45%): **Quy tắc 1 (N_R + N_W > N) buộc tập đọc giao tập ghi tại ít nhất một bản sao mới nhất; Quy tắc 2 (N_W > N/2) ngăn hai phép ghi đồng thời thành công trên hai tập rời nhau [1], [3]. Với biểu quyết trọng số, điều kiện tương đương là V_R + V_W > V và V_W > V/2 [3].
+- **Lý thuyết cấu hình Đọc/Ghi & Cận chịu lỗi (35%): **Một cấu hình hợp lệ chịu tối đa (N − N_R) nút sập khi đọc và (N − N_W) nút sập khi ghi [1]. Do đó Read-Heavy (1,5) tối ưu đọc 1 nút nhưng chịu 0 lỗi ghi, Balanced (3,3) chịu đều 2 lỗi hai chiều, còn Write-Heavy (4,3) giữ ngưỡng N_W nhỏ nhất để bảo vệ chiều ghi [1], [2].
+- **Lý thuyết đánh đổi thiết kế trong hệ thống thực (20%): **Cặp (N_R, N_W) là tham số cân bằng trực tiếp giữa độ trễ và tính sẵn sàng khi có sự cố, ứng dụng trong các mức ONE, QUORUM, ALL của Apache Cassandra và cụm đa số 3/5 của Google Chubby [1], [2].
 
 ## 3. Phân tích Đánh đổi Hiệu năng, Chịu lỗi & Biểu quyết Trọng số
 

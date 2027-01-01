@@ -15,15 +15,15 @@
 
 ## 2. Cơ sở lý thuyết & Hình minh họa
 
-Với ứng dụng di động kết nối hệ thống nhân bản yếu, nhất quán hướng Client bảo toàn trải nghiệm hợp lý cho từng phiên làm việc mà không cần đồng bộ toàn cục đắt đỏ. Hình 7.1 khái quát 4 đảm bảo phiên cốt lõi [1], [3]:
+Hình 7.1 trình bày biểu đồ dòng thời gian khi Client di chuyển giữa các bản sao S1, S2, S3, cho thấy cách Session Proxy tạm dừng lệnh đọc tại bản sao cũ và kéo Write Set bổ sung để bảo toàn Read-Your-Writes và Monotonic Reads [1], [3]:
 
-![Hình 7.1: Tổng quan 4 mô hình nhất quán hướng Client [1], [3].](figures/fig0_theory.png)
-*Hình 7.1: Tổng quan 4 mô hình nhất quán hướng Client [1], [3].*
+![Hình 7.1: Biểu đồ dòng thời gian cưỡng chế Read-Your-Writes và Monotonic Reads qua Session Proxy [1], [3].](figures/fig0_theory.png)
+*Hình 7.1: Biểu đồ dòng thời gian cưỡng chế Read-Your-Writes và Monotonic Reads qua Session Proxy [1], [3].*
 
-- **Lý thuyết theo dõi & Kiểm tra Vector phiên (40%): **Session Proxy gắn cho mỗi phiên cặp vector V_write (mốc ghi mới nhất của Client) và V_read (mốc đọc cao nhất đã thấy) [1], [3]. Trước khi phục vụ lệnh đọc tại bản sao S_k, Proxy kiểm tra điều kiện thành phần C(S_k) ≥ V_req; nếu tồn tại bất kỳ chiều nào nhỏ hơn, S_k bị nhận diện là bản sao cũ [3].
-- **Lý thuyết Monotonic Reads & Read-Your-Writes (30%): **Read-Your-Writes yêu cầu C(S_k) ≥ V_write để Client luôn thấy tác động từ chính phép ghi trước đó của nó; Monotonic Reads yêu cầu C(S_k) ≥ V_read nhằm ngăn hiện tượng đọc ngược thời gian về dữ liệu cũ hơn khi đổi bản sao [1], [3].
-- **Lý thuyết kéo Write-Set & Phục hồi nhân quả (20%): **Khi phát hiện S_k tụt hậu, Proxy tạm dừng lệnh đọc, xác định các chỉ số bản sao mà S_k thiếu, gọi FETCH_WRITES lấy danh sách phép ghi có mã uid duy nhất rồi phát APPLY_WRITES áp dụng lũy đẳng theo đúng thứ tự nhân quả để nâng C(S_k) đạt chuẩn [1], [3].
-- **Lý thuyết kiến trúc ứng dụng & Đánh đổi PACELC (10%): **Theo định lý PACELC [4], ngay cả khi mạng không phân vùng, hệ thống vẫn đánh đổi Độ trễ lấy Nhất quán. Mô hình Session Proxy này là nền tảng trực tiếp của Session Token trong Azure Cosmos DB và Causal Sessions trong MongoDB [1], [4].
+- **Lý thuyết theo dõi & Kiểm tra Vector phiên (40%): **Session Proxy duy trì cặp vector phiên V_write (mốc ghi mới nhất) và V_read (mốc đọc cao nhất) cho mỗi Client [1], [3]. Trước khi đọc tại S_k, Proxy kiểm điều kiện C(S_k) ≥ V_req theo từng chiều để phát hiện bản sao tụt hậu [3].
+- **Lý thuyết Monotonic Reads & Read-Your-Writes (30%): **Read-Your-Writes (C(S_k) ≥ V_write) bảo đảm Client luôn thấy dữ liệu mình vừa ghi, còn Monotonic Reads (C(S_k) ≥ V_read) ngăn đọc ngược thời gian khi đổi bản sao (bổ sung cùng hai mô hình Monotonic Writes và Writes-Follow-Reads trong họ nhất quán hướng Client) [1], [3].
+- **Lý thuyết kéo Write-Set & Phục hồi nhân quả (20%): **Khi phát hiện S_k cũ (ô đen trên Hình 7.1), Proxy tạm dừng đọc, gọi FETCH_WRITES kéo các bản ghi thiếu có mã uid duy nhất rồi gửi APPLY_WRITES áp dụng lũy đẳng theo thứ tự nhân quả để nâng C(S_k) đạt ngưỡng [1], [3].
+- **Lý thuyết kiến trúc ứng dụng & Đánh đổi PACELC (10%): **Theo định lý PACELC [4], ngay cả khi không phân vùng, hệ thống vẫn đánh đổi Độ trễ lấy Nhất quán; mô hình Session Proxy này chính là nền tảng của Session Token trong Cosmos DB và Causal Sessions trong MongoDB [1], [4].
 
 ## 3. Kiểm chứng Vector Phiên & Giao thức Đồng bộ Bù Write Set
 

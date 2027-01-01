@@ -15,14 +15,14 @@
 
 ## 2. Cơ sở lý thuyết & Hình minh họa
 
-Bám sát trọn vẹn bảng tiêu chí chấm điểm của bài Communication & Naming Lab (RPC / DNS), Hình 2.1 trình bày đồng bộ luồng tuần tự hóa tham số RPC Big-Endian và cây ủy quyền vùng DNS phân cấp với các bản ghi A, NS, CNAME [1], [2]:
+Hình 2.1 liên kết trực tiếp đường ống đóng gói khung nhị phân RPC Big-Endian (!IBI) với chuỗi ủy quyền vùng phân cấp DNS gồm các bản ghi NS, CNAME và A [1], [2]:
 
-![Hình 2.1: Luồng tuần tự hóa RPC Big-Endian và cây vùng phân cấp DNS với A, NS, CNAME [1], [2].](figures/fig0_theory.png)
-*Hình 2.1: Luồng tuần tự hóa RPC Big-Endian và cây vùng phân cấp DNS với A, NS, CNAME [1], [2].*
+![Hình 2.1: Đường ống đóng gói khung RPC Big-Endian và chuỗi ủy quyền vùng DNS [1], [2].](figures/fig0_theory.png)
+*Hình 2.1: Đường ống đóng gói khung RPC Big-Endian và chuỗi ủy quyền vùng DNS [1], [2].*
 
-- **Lý thuyết RPC Stub & Cấu hình Vùng DNS (40%): **Trong truyền thông RPC, Client Stub và Server Stub đóng gói/mở gói tham số theo chuẩn thứ tự byte mạng Big-Endian (!IBI...) để bảo đảm tính tương thích giữa các hệ thống dị thể [1]. Trong định danh phân cấp DNS, không gian tên được chia thành các vùng quản trị độc lập sử dụng bản ghi NS để ủy quyền máy chủ tên, CNAME để ánh xạ bí danh và bản ghi A để trỏ tới địa chỉ IPv4 [1], [3].
-- **Lý thuyết Phân giải Lặp/Đệ quy & Gọi RPC đầu–cuối (40%): **Một lời gọi RPC đầu–cuối diễn ra theo chuỗi gọi cục bộ → đóng gói Big-Endian → truyền TCP → mở gói tại Server Stub → thực thi thủ tục → trả kết quả [1]. Với DNS, phân giải Lặp chuyển gánh nặng truy vấn nhiều chặng về phía Client nhằm giảm tải cho máy chủ gốc, còn phân giải Đệ quy cho phép Local Resolver lưu đệm kết quả theo TTL để các truy vấn lặp lại hoàn tất trong 0 bước mạng [1], [2].
-- **Lý thuyết Tổng hợp Hành vi Truyền thông & Định danh (20%): **Tuần tự hóa nhị phân RPC tối ưu hóa kích thước gói truyền cho giao tiếp dịch vụ độ trễ thấp, trong khi kiến trúc vùng phân cấp kèm bộ đệm TTL giúp DNS mở rộng quy mô toàn cầu mà không tạo nút thắt cổ chai tại máy chủ gốc [1], [3].
+- **Lý thuyết RPC Stub & Cấu hình Vùng DNS (40%): **Client Stub và Server Stub tuần tự hóa tham số theo thứ tự byte mạng Big-Endian (Hình 2.1A) để tương thích giữa các kiến trúc máy khác nhau [1]. Trong DNS (Hình 2.1B), mỗi vùng độc lập dùng bản ghi NS để ủy quyền máy chủ tên, CNAME ánh xạ bí danh và A trỏ địa chỉ IPv4 [1], [3].
+- **Lý thuyết Phân giải Lặp/Đệ quy & Gọi RPC đầu–cuối (40%): **Lời gọi RPC đầu–cuối truyền khung nhị phân qua TCP để gọi thủ tục từ xa như gọi hàm cục bộ [1]. Với DNS, phân giải Lặp chuyển tải truy vấn về Client để giảm tải cho Root, còn Đệ quy tận dụng bộ đệm TTL tại Local Resolver giúp các lần hỏi lặp hoàn tất trong 0 bước mạng [1], [2].
+- **Lý thuyết Tổng hợp Hành vi Truyền thông & Định danh (20%): **Khung nhị phân RPC tối ưu kích thước truyền cho giao tiếp dịch vụ độ trễ thấp, còn cấu trúc vùng phân cấp kèm TTL giúp DNS mở rộng quy mô toàn cầu mà không tạo nút thắt tại máy chủ gốc [1], [3].
 
 ## 3. Đặc tả Khung Nhị phân RPC & Hệ thống Bản ghi Vùng DNS (dns_zones.json)
 

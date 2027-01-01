@@ -15,15 +15,15 @@
 
 ## 2. Cơ sở lý thuyết & Hình minh họa
 
-Hệ thống tệp phân tán hiện đại kết hợp hai mô hình bổ trợ: giao diện VFS cùng bộ đệm Close-to-Open của NFS và kiến trúc tách siêu dữ liệu khỏi kho lưu khối nhân bản của GFS/HDFS. Hình 12.1 tóm lược hai cơ chế cốt lõi này [1], [3], [5]:
+Hình 12.1 mô tả lưu đồ quyết định bộ đệm phía Client theo ngữ nghĩa NFS Close-to-Open và kiểm tra hết hạn TTL qua mtime, liên kết trực tiếp với sự kiện WRITE+CLOSE từ Client khác (còn kiến trúc phân mảnh HDFS 2x được minh họa tách biệt ở Hình 12.2) [1], [3], [5]:
 
-![Hình 12.1: Ngữ nghĩa Close-to-Open, kiểm tra mtime TTL và nhân bản HDFS [1], [3], [5].](figures/fig0_theory.png)
-*Hình 12.1: Ngữ nghĩa Close-to-Open, kiểm tra mtime TTL và nhân bản HDFS [1], [3], [5].*
+![Hình 12.1: Lưu đồ quyết định bộ đệm NFS Close-to-Open và xác thực mtime TTL [1], [3].](figures/fig0_theory.png)
+*Hình 12.1: Lưu đồ quyết định bộ đệm NFS Close-to-Open và xác thực mtime TTL [1], [3].*
 
-- **Lý thuyết NFS File Handle & Tra cứu VFS (30%): **Tầng hệ thống tệp ảo (VFS) ánh xạ đường dẫn phân cấp thành Opaque File Handle (0x...) bất biến, giúp máy chủ NFS hoạt động không trạng thái đường dẫn trên các lời gọi RPC LOOKUP, GETATTR, READ và WRITE [1], [3].
-- **Lý thuyết Close-to-Open Caching & TTL mtime (30%): **Thay vì ngữ nghĩa UNIX chặt gây nghẽn mạng, NFS áp dụng Close-to-Open: ghi dữ liệu khi đóng tệp (CLOSE) làm tăng mốc mtime; Client đọc trực tiếp từ bộ đệm cục bộ trong hạn TTL (0 RPC) và chỉ gọi GETATTR đối chiếu mtime khi hết TTL để vô hiệu hóa bản cũ [1], [3].
-- **Lý thuyết phân mảnh HDFS & Tự phục hồi nhân bản 2x (25%): **HDFS tách Metadata Server (lưu ánh xạ FileHandle → danh sách Chunk ID và vị trí DataNode) khỏi các DataNode lưu khối vật lý nhân bản 2x; khi một DataNode hỏng, Master phát hiện các khối suy giảm xuống 1x và tự sao chép sang nút sống để khôi phục đủ 2x [4], [5].
-- **Lý thuyết kiến trúc Socket sạch & Tách đường điều khiển (15%): **Tách biệt đường điều khiển Metadata khỏi kho lưu trữ khối vật lý giúp hệ thống tệp phân tán dễ mở rộng tuyến tính dung lượng, thuận tiện kiểm toán từng lời gọi RPC và khôi phục độc lập khi có lỗi phần cứng [1], [4], [5].
+- **Lý thuyết NFS File Handle & Tra cứu VFS (30%): **Tầng VFS ánh xạ đường dẫn thành Opaque File Handle (0x...) bất biến, giúp máy chủ NFS phục vụ không trạng thái các lời gọi LOOKUP, GETATTR, READ và WRITE [1], [3].
+- **Lý thuyết Close-to-Open Caching & TTL mtime (30%): **Theo lưu đồ Hình 12.1, phép đọc trong hạn TTL trả ngay từ bộ đệm (0 RPC); khi hết TTL, Client gọi GETATTR đối chiếu mtime và tự vô hiệu hóa cache nếu có Client khác vừa WRITE+CLOSE [1], [3].
+- **Lý thuyết phân mảnh HDFS & Tự phục hồi nhân bản 2x (25%): **HDFS tách Metadata Server khỏi các DataNode lưu khối vật lý nhân bản 2x; khi một DataNode hỏng, Master phát hiện khối suy giảm xuống 1x và tự sao chép sang nút sống để khôi phục đủ 2x [4], [5].
+- **Lý thuyết kiến trúc Socket sạch & Tách đường điều khiển (15%): **Tách đường điều khiển Metadata khỏi kho lưu khối vật lý giúp hệ thống tệp phân tán mở rộng tuyến tính dung lượng và phục hồi độc lập khi hỏng phần cứng [1], [4], [5].
 
 ## 3. Bảng Tra cứu VFS, Ngữ nghĩa TTL & Bản đồ Phân bố Khối HDFS 2x
 

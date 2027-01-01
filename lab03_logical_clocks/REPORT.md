@@ -15,15 +15,15 @@
 
 ## 2. Cơ sở lý thuyết & Hình minh họa
 
-Trong hệ thống phân tán thiếu đồng hồ vật lý chung, đồng hồ logic là công cụ nền tảng để sắp thứ tự sự kiện và phát hiện xung đột đồng thời. Hình 3.1 đối chiếu nguyên lý cập nhật giữa đồng hồ Lamport và đồng hồ Vector [1], [3], [4]:
+Hình 3.1 trực quan hóa chuỗi cập nhật đồng hồ logic khi truyền thông điệp cùng cây quyết định phân biệt quan hệ nhân quả (a → b) với xung đột song song (a || b) [1], [3], [4]:
 
-![Hình 3.1: So sánh đồng hồ Lamport và đồng hồ Vector đẳng cấu nhân quả [1], [3], [4].](figures/fig0_theory.png)
-*Hình 3.1: So sánh đồng hồ Lamport và đồng hồ Vector đẳng cấu nhân quả [1], [3], [4].*
+![Hình 3.1: Luồng cập nhật đồng hồ Lamport/Vector và cây quyết định nhân quả [1], [3], [4].](figures/fig0_theory.png)
+*Hình 3.1: Luồng cập nhật đồng hồ Lamport/Vector và cây quyết định nhân quả [1], [3], [4].*
 
-- **Lý thuyết cập nhật Đồng hồ Lamport (25%): **Mỗi tiến trình duy trì bộ đếm vô hướng LC tăng 1 trước sự kiện cục bộ/gửi tin và cập nhật LC[j] := max(LC[j], t_msg) + 1 khi nhận thông điệp mang nhãn t_msg [1], [3]. Quy tắc này bảo đảm chiều nhân quả a → b ⇒ LC(a) < LC(b) nhưng không thể phân biệt các sự kiện đồng thời [3].
-- **Lý thuyết gộp Đồng hồ Vector (35%): **Mỗi tiến trình lưu mảng nguyên kích thước 3 (ứng với P0, P1, P2); khi nhận thông điệp mang Vm tại P_j, tiến trình thực hiện gộp cực đại từng thành phần VC[k] := max(VC[k], Vm[k]) rồi tăng VC[j] += 1, đạt đẳng cấu nhân quả hai chiều a → b ⇔ VC(a) < VC(b) [1], [4].
-- **Lý thuyết phát hiện xung đột đồng thời || (20%): **Hai nhãn Vector Va và Vb xảy ra song song (a || b) khi và chỉ khi tồn tại thành phần i để Va[i] < Vb[i] đồng thời tồn tại j để Va[j] > Vb[j] [1], [4]. Việc kiểm tra toán tử || phải được đánh giá ngay trước bước gộp Vector khi nhận tin để ghi nhận xung đột chính xác.
-- **Lý thuyết đồng bộ đa luồng & Minh bạch nhật ký (20%): **Cách ly toàn bộ trạng thái đồng hồ bên trong từng luồng công nhân và giao tiếp hoàn toàn qua hàng đợi FIFO an toàn luồng (queue.Queue) loại bỏ tuyệt đối race condition trên bộ nhớ chia sẻ, bảo đảm chuỗi log đầu ra minh bạch và có thứ tự [1], [2].
+- **Lý thuyết cập nhật Đồng hồ Lamport (25%): **Bộ đếm vô hướng LC tăng 1 ở sự kiện cục bộ/gửi và gán LC[j] := max(LC[j], t_msg) + 1 khi nhận tin, bảo đảm chiều thuận a → b ⇒ LC(a) < LC(b) nhưng không phân biệt được sự kiện song song [1], [3].
+- **Lý thuyết gộp Đồng hồ Vector (35%): **Mảng nguyên 3 chiều VC (ứng với P0, P1, P2) thực hiện gộp cực đại từng thành phần VC[k] := max(VC[k], Vm[k]) rồi tăng VC[j] += 1 khi nhận tin, đạt đẳng cấu nhân quả hai chiều a → b ⇔ VC(a) < VC(b) [1], [4].
+- **Lý thuyết phát hiện xung đột đồng thời || (20%): **Hai sự kiện xảy ra song song (a || b) khi các tọa độ Vector trái chiều nhau (nhánh đen Hình 3.1B); phép kiểm tra || phải chạy ngay trước bước gộp Vector khi nhận tin để phát hiện xung đột chính xác [1], [4].
+- **Lý thuyết đồng bộ đa luồng & Minh bạch nhật ký (20%): **Cách ly thanh ghi đồng hồ trong từng luồng và truyền tin hoàn toàn qua hàng đợi FIFO an toàn luồng queue.Queue triệt tiêu race condition và bảo toàn thứ tự nhật ký thực thi [1], [2].
 
 ## 3. Kiểm chứng Quy tắc Cập nhật Đồng hồ & Toán tử Song song (||)
 

@@ -15,14 +15,14 @@
 
 ## 2. Cơ sở lý thuyết & Hình minh họa
 
-Để bám sát ba trụ cột chấm điểm của bài thực hành Client-Server Form-Validation Split Layout (40% Ẩn độ trễ WAN, 35% Phân tách giao diện và 25% Bảo mật trường hợp biên), Hình 1.1 hệ thống hóa đầy đủ cơ sở lý thuyết của kiến trúc phân tách kiểm tra biểu mẫu [1], [2]:
+Để biểu diễn trực quan mối liên hệ nhân quả giữa ẩn độ trễ WAN (40%), phân tách giao diện Client–Server (35%) và thẩm định chống giả mạo phía Server (25%), Hình 1.1 mô tả lưu đồ quyết định đầy đủ từ lúc người dùng nhập biểu mẫu đến khi dữ liệu được lưu hoặc bị từ chối [1], [2]:
 
-![Hình 1.1: Cơ sở lý thuyết ba trụ cột phân tách kiểm tra biểu mẫu Client–Server [1], [2].](figures/fig0_theory.png)
-*Hình 1.1: Cơ sở lý thuyết ba trụ cột phân tách kiểm tra biểu mẫu Client–Server [1], [2].*
+![Hình 1.1: Lưu đồ quyết định kiểm tra biểu mẫu Client–Server và nhánh thẩm định chống giả mạo [1], [2].](figures/fig0_theory.png)
+*Hình 1.1: Lưu đồ quyết định kiểm tra biểu mẫu Client–Server và nhánh thẩm định chống giả mạo [1], [2].*
 
-- **Lý thuyết kiến trúc & Ẩn độ trễ WAN (40%): **Trong hệ thống phân tán diện rộng (WAN), độ trễ lan truyền tín hiệu không thể triệt tiêu do giới hạn vật lý khiến mỗi vòng truyền đồng bộ (RTT) tiêu tốn hàng chục đến hàng trăm mili-giây [1]. Theo mô hình ẩn độ trễ của Tanenbaum & van Steen, việc đẩy logic kiểm tra cú pháp biểu mẫu xuống thực thi ngay tại máy khách giúp phát hiện lỗi nhập liệu tức thời (< 0.02 ms) với 0 WAN RTT, giảm tổng số vòng truyền từ N_total xuống còn 1 + N_valid [1], [3].
-- **Lý thuyết phân tách Client–Server & Thiết kế giao diện (35%): **Ranh giới giao diện tách bạch hai lớp trách nhiệm: phía Client nạp mã xác thực phi trạng thái qua lệnh GET_VALIDATOR (kiểm toàn vẹn bằng mã băm SHA-256) để lọc định dạng tên, email, mật khẩu, SĐT và kiểu tuổi; phía Server giữ độc quyền cổng REGISTER thực thi kiểm tra có trạng thái (trùng tên người dùng) và lưu trữ dữ liệu gốc [1], [2], [3].
-- **Lý thuyết trường hợp biên & Bảo mật chống giả mạo (25%): **Mọi mã chạy trên máy khách đều nằm ngoài vùng tin cậy của hệ thống vì người dùng hoặc kẻ tấn công có thể bỏ qua bước kiểm tra cục bộ và gửi thẳng gói tin đã chỉnh sửa tới Server [1]. Do đó, kiểm tra phía Client chỉ nhằm tối ưu trải nghiệm và băng thông, còn Server bắt buộc thẩm định lại 100% quy tắc cú pháp, tính duy nhất và các giá trị biên (như tuổi < 13 hoặc > 120) [1], [2].
+- **Lý thuyết kiến trúc & Ẩn độ trễ WAN (40%): **Do giới hạn vận tốc lan truyền tín hiệu trên mạng WAN, mỗi vòng truyền đồng bộ (RTT) tiêu tốn hàng chục đến hàng trăm mili-giây [1]. Đẩy kiểm tra cú pháp xuống máy khách (Hình 1.1) loại bỏ toàn bộ RTT thừa của các biểu mẫu lỗi, rút tổng số vòng truyền từ N_total xuống còn 1 + N_valid [1], [3].
+- **Lý thuyết phân tách Client–Server & Thiết kế giao diện (35%): **Giao diện phân ranh hai tầng độc lập: cổng GET_VALIDATOR cấp mã xác thực phi trạng thái kèm băm SHA-256 cho Client Sandbox lọc định dạng cục bộ, còn cổng REGISTER tại Server giữ độc quyền kiểm tra có trạng thái (trùng tên người dùng) và ghi lưu trữ gốc [1], [2], [3].
+- **Lý thuyết trường hợp biên & Bảo mật chống giả mạo (25%): **Vì Client nằm ngoài vùng tin cậy và có thể bị kẻ tấn công bỏ qua gửi thẳng gói tin lên mạng (nhánh dưới Hình 1.1), kiểm tra phía Client chỉ phục vụ hiệu năng; Server bắt buộc thẩm định lại 100% quy tắc cú pháp, tính duy nhất và giá trị biên tuổi [13..120] [1], [2].
 
 ## 3. Đặc tả Phân tách Giao diện Client–Server & Kiểm chứng Chống Giả mạo
 
