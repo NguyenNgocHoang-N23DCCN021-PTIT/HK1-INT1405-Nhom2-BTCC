@@ -15,14 +15,14 @@
   - **Thuộc chương**: Chương 01 (Lecture 01 — Client-Server Form-Validation Split Layout)
   - **Mô tả bài tập như đã giao**: Thiết kế kiến trúc phân tách Client–Server đẩy kiểm tra hợp lệ biểu mẫu xuống phía Client nhằm ẩn độ trễ WAN (giảm số vòng truyền đồng bộ RTT), định nghĩa rõ ranh giới giao diện Client–Server và bảo đảm kiểm tra lại có thẩm quyền tại Server để chống giả mạo / trường hợp biên. Sản phẩm gồm: mã nguồn mô phỏng TCP Client–Server, dữ liệu mẫu (`sample_forms.json`), sơ đồ kiến trúc, lập luận ẩn độ trễ, báo cáo (`REPORT_Lab01.docx`, `REPORT.md`) và ảnh minh chứng.
   - **Tệp trong thư mục bài tập**:
-  - `client.py`
-  - `main.py`
-  - `server.py`
-  - `test_lab01.py`
-  - `sample_forms.json`
-  - `REPORT_Lab01.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
-  - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
-  - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
+    - `client.py`
+    - `main.py`
+    - `server.py`
+    - `test_lab01.py`
+    - `sample_forms.json`
+    - `REPORT_Lab01.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
+    - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
+    - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
 
   **Bảng tiêu chí chấm điểm (Full Grading Rubric — 10 điểm)**:
 

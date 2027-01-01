@@ -15,13 +15,13 @@
   - **Thuộc chương**: Chương 06 (Lecture 06 — Quorum-Based Key-Value Store: Voting Rules)
   - **Mô tả bài tập như đã giao**: Cài đặt và kiểm chứng hai bất đẳng thức biểu quyết Gifford Quorum (`NR + NW > N` và `NW > N/2`) cùng biểu quyết có trọng số trên kho Key-Value mô phỏng qua các cấu hình thiên đọc (Read-Heavy `1,5`), cân bằng (Balanced `3,3`), thiên ghi (Write-Heavy `4,3`), kiểm thử chịu lỗi sập nút và chứng minh đọc dữ liệu cũ với cấu hình sai (`2,2`). Sản phẩm gồm: mã nguồn, cấu hình mẫu (`sample_configs.json`), nhật ký console và báo cáo (`REPORT_Lab06.docx`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
-  - `main.py`
-  - `quorum_store.py`
-  - `test_lab06.py`
-  - `sample_configs.json`
-  - `REPORT_Lab06.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
-  - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
-  - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
+    - `main.py`
+    - `quorum_store.py`
+    - `test_lab06.py`
+    - `sample_configs.json`
+    - `REPORT_Lab06.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
+    - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
+    - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
 
   **Bảng tiêu chí chấm điểm (Full Grading Rubric — 10 điểm)**:
 

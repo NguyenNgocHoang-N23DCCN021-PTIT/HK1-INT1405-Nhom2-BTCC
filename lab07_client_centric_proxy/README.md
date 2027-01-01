@@ -15,13 +15,13 @@
   - **Thuộc chương**: Chương 07 (Lecture 07 — Client-Centric Session Proxy Simulator)
   - **Mô tả bài tập như đã giao**: Xây dựng tầng Client Session Proxy giữa ứng dụng Client và 3 bản sao lưu trữ TCP (`S1`, `S2`, `S3`) theo dõi cặp vector phiên (`V_read`, `V_write`) nhằm cưỡng chế tính chất Read-Your-Writes và Monotonic Reads; tự động tạm dừng lệnh đọc khi gặp bản sao cũ, kéo Write-Set còn thiếu và phục hồi nhất quán. Sản phẩm gồm: mã nguồn Proxy & 3 bản sao, dữ liệu mẫu (`sample_session.json`), nhật ký phục hồi và báo cáo (`REPORT_Lab07.docx`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
-  - `main.py`
-  - `proxy_sim.py`
-  - `test_lab07.py`
-  - `sample_session.json`
-  - `REPORT_Lab07.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
-  - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
-  - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
+    - `main.py`
+    - `proxy_sim.py`
+    - `test_lab07.py`
+    - `sample_session.json`
+    - `REPORT_Lab07.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
+    - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
+    - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
 
   **Bảng tiêu chí chấm điểm (Full Grading Rubric — 10 điểm)**:
 

@@ -15,13 +15,13 @@
   - **Thuộc chương**: Chương 03 (Lecture 03 — Logical Clock Simulator)
   - **Mô tả bài tập như đã giao**: Xây dựng bộ mô phỏng gồm 3 tiến trình luồng song song (`P0`, `P1`, `P2`) giao tiếp qua hàng đợi an toàn luồng (`queue.Queue`), cài đặt đồng thời đồng hồ Lamport và đồng hồ Vector kích thước 3, tự động phát hiện và ghi nhật ký xung đột đồng thời bằng toán tử song song (`||`). Sản phẩm gồm: mã nguồn đa luồng, dữ liệu mẫu (`sample_events.json`), nhật ký sự kiện & xung đột và báo cáo (`REPORT_Lab03.docx`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
-  - `main.py`
-  - `simulator.py`
-  - `test_lab03.py`
-  - `sample_events.json`
-  - `REPORT_Lab03.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
-  - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
-  - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
+    - `main.py`
+    - `simulator.py`
+    - `test_lab03.py`
+    - `sample_events.json`
+    - `REPORT_Lab03.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
+    - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
+    - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
 
   **Bảng tiêu chí chấm điểm (Full Grading Rubric — 10 điểm)**:
 

@@ -15,15 +15,15 @@
   - **Thuộc chương**: Chương 02 (Lecture 02 — Communication & Naming Lab: RPC / DNS)
   - **Mô tả bài tập như đã giao**: Cấu hình cặp RPC Client–Server Stub đóng gói nhị phân Big-Endian và hệ thống vùng DNS phân cấp gồm các bản ghi tài nguyên `A`, `NS`, `CNAME`; kiểm chứng luồng gọi RPC đầu–cuối và phân giải DNS Lặp (Iterative) so với Đệ quy có bộ đệm (Recursive + Cache HIT). Sản phẩm gồm: mã nguồn `rpc_stub.py`, `dns_resolver.py`, cấu hình `dns_zones.json`, dữ liệu mẫu, nhật ký truy vấn và báo cáo (`REPORT_Lab02.docx`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
-  - `dns_resolver.py`
-  - `main.py`
-  - `rpc_stub.py`
-  - `test_lab02.py`
-  - `dns_zones.json`
-  - `sample_rpc_dns_queries.json`
-  - `REPORT_Lab02.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
-  - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
-  - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
+    - `dns_resolver.py`
+    - `main.py`
+    - `rpc_stub.py`
+    - `test_lab02.py`
+    - `dns_zones.json`
+    - `sample_rpc_dns_queries.json`
+    - `REPORT_Lab02.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
+    - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
+    - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
 
   **Bảng tiêu chí chấm điểm (Full Grading Rubric — 10 điểm)**:
 
