@@ -17,14 +17,14 @@
 
 Kính mời Thầy bấm trực tiếp vào từng thư mục chương để xem đầy đủ thông tin, mã nguồn, báo cáo và minh chứng:
 
-| Chương | Tên bài tập | Thư mục bài tập (mở để xem đầy đủ Phần B) | Nội dung chính bên trong thư mục |
-|---|---|---|---|
-| **Chương 01** | Client-Server Form-Validation Split Layout | [`lab01_latency_hiding/`](lab01_latency_hiding/) | `README.md` (mô tả, cài đặt, ảnh chạy), `server.py`, `client.py`, `main.py`, `sample_forms.json`, `test_lab01.py`, `REPORT_Lab01.pdf`, `screenshots/run_output.png` |
-| **Chương 02** | Communication & Naming Lab (RPC / DNS) | [`lab02_rpc_dns_naming/`](lab02_rpc_dns_naming/) | `README.md` (mô tả, cài đặt, ảnh chạy), `rpc_stub.py`, `dns_resolver.py`, `dns_zones.json`, `main.py`, `test_lab02.py`, `REPORT_Lab02.pdf`, `screenshots/run_output.png` |
-| **Chương 03** | Logical Clock Simulator (Lamport & Vector) | [`lab03_logical_clocks/`](lab03_logical_clocks/) | `README.md` (mô tả, cài đặt, ảnh chạy), `simulator.py`, `main.py`, `sample_events.json`, `test_lab03.py`, `REPORT_Lab03.pdf`, `screenshots/run_output.png` |
-| **Chương 06** | Quorum-Based Key-Value Store (Gifford Voting) | [`lab06_quorum_voting/`](lab06_quorum_voting/) | `README.md` (mô tả, cài đặt, ảnh chạy), `quorum_store.py`, `main.py`, `sample_configs.json`, `test_lab06.py`, `REPORT_Lab06.pdf`, `screenshots/run_output.png` |
-| **Chương 07** | Client-Centric Session Proxy Simulator | [`lab07_client_centric_proxy/`](lab07_client_centric_proxy/) | `README.md` (mô tả, cài đặt, ảnh chạy), `proxy_sim.py`, `main.py`, `sample_session.json`, `test_lab07.py`, `REPORT_Lab07.pdf`, `screenshots/run_output.png` |
-| **Chương 12** | Distributed File System Simulator (NFS / HDFS) | [`lab12_dfs_nfs_hdfs/`](lab12_dfs_nfs_hdfs/) | `README.md` (mô tả, cài đặt, ảnh chạy), `dfs_sim.py`, `main.py`, `sample_files.json`, `datanodes/`, `test_lab12.py`, `REPORT_Lab12.pdf`, `screenshots/run_output.png` |
+| Bài giảng | Chương trong giáo trình Tanenbaum (2nd Ed.) | Tên bài tập | Thư mục bài tập (mở để xem đầy đủ Phần B) | Nội dung chính bên trong thư mục |
+|---|---|---|---|---|
+| **Bài giảng 01** | **Chapter 1** (1.2.4), **Ch. 2** & **Ch. 3** (3.5.1) | Client-Server Form-Validation Split Layout | [`lab01_latency_hiding/`](lab01_latency_hiding/) | `README.md` (mô tả, cài đặt, ảnh chạy), `server.py`, `client.py`, `main.py`, `sample_forms.json`, `test_lab01.py`, `REPORT_Lab01.pdf`, `screenshots/run_output.png` |
+| **Bài giảng 02** | **Chapter 4** (4.2 RPC) & **Chapter 5** (5.3 DNS) | Communication & Naming Lab (RPC / DNS) | [`lab02_rpc_dns_naming/`](lab02_rpc_dns_naming/) | `README.md` (mô tả, cài đặt, ảnh chạy), `rpc_stub.py`, `dns_resolver.py`, `dns_zones.json`, `main.py`, `test_lab02.py`, `REPORT_Lab02.pdf`, `screenshots/run_output.png` |
+| **Bài giảng 03** | **Chapter 6** (6.2 Logical Clocks) | Logical Clock Simulator (Lamport & Vector) | [`lab03_logical_clocks/`](lab03_logical_clocks/) | `README.md` (mô tả, cài đặt, ảnh chạy), `simulator.py`, `main.py`, `sample_events.json`, `test_lab03.py`, `REPORT_Lab03.pdf`, `screenshots/run_output.png` |
+| **Bài giảng 06** | **Chapter 7** (7.5.3 Quorum-Based Protocols) | Quorum-Based Key-Value Store (Gifford Voting) | [`lab06_quorum_voting/`](lab06_quorum_voting/) | `README.md` (mô tả, cài đặt, ảnh chạy), `quorum_store.py`, `main.py`, `sample_configs.json`, `test_lab06.py`, `REPORT_Lab06.pdf`, `screenshots/run_output.png` |
+| **Bài giảng 07** | **Chapter 7** (7.3 & 7.5.5 Client-Centric) | Client-Centric Session Proxy Simulator | [`lab07_client_centric_proxy/`](lab07_client_centric_proxy/) | `README.md` (mô tả, cài đặt, ảnh chạy), `proxy_sim.py`, `main.py`, `sample_session.json`, `test_lab07.py`, `REPORT_Lab07.pdf`, `screenshots/run_output.png` |
+| **Bài giảng 12** | **Chapter 11** (Distributed File Systems) | Distributed File System Simulator (NFS / HDFS) | [`lab12_dfs_nfs_hdfs/`](lab12_dfs_nfs_hdfs/) | `README.md` (mô tả, cài đặt, ảnh chạy), `dfs_sim.py`, `main.py`, `sample_files.json`, `datanodes/`, `test_lab12.py`, `REPORT_Lab12.pdf`, `screenshots/run_output.png` |
 
 ---
 

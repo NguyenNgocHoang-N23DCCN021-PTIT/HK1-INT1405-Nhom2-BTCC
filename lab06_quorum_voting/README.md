@@ -12,7 +12,7 @@
 ## (B) Mô tả bài tập, hướng dẫn cài đặt và minh chứng chạy chương trình
 
 - **Thông tin mô tả bài tập**:
-  - **Thuộc chương**: Chương 06 (Lecture 06 — Quorum-Based Key-Value Store: Voting Rules)
+  - **Thuộc chương**: Bài giảng 06 (Lecture 06 — Quorum-Based Key-Value Store: Voting Rules) | Giáo trình *Distributed Systems: Principles and Paradigms (2nd Ed.)*: **Chapter 7 – Consistency and Replication** (Mục 7.1–7.5, trọng tâm Mục 7.5.3 Replicated-Write / Quorum-Based Protocols, tr. 311–313)
   - **Mô tả bài tập như đã giao**: Cài đặt và kiểm chứng hai bất đẳng thức biểu quyết Gifford Quorum (`NR + NW > N` và `NW > N/2`) cùng biểu quyết có trọng số trên kho Key-Value mô phỏng qua các cấu hình thiên đọc (Read-Heavy `1,5`), cân bằng (Balanced `3,3`), thiên ghi (Write-Heavy `4,3`), kiểm thử chịu lỗi sập nút và chứng minh đọc dữ liệu cũ với cấu hình sai (`2,2`). Sản phẩm gồm: mã nguồn, cấu hình mẫu (`sample_configs.json`), nhật ký console và báo cáo (`REPORT_Lab06.pdf`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
     - [quorum_store.py](quorum_store.py) — Bộ kiểm tra bất đẳng thức Gifford Quorum, Weighted Voting và kho Key-Value mô phỏng

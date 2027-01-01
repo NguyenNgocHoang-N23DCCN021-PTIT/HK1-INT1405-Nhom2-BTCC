@@ -12,7 +12,7 @@
 ## (B) Mô tả bài tập, hướng dẫn cài đặt và minh chứng chạy chương trình
 
 - **Thông tin mô tả bài tập**:
-  - **Thuộc chương**: Chương 12 (Lecture 12 — Distributed File System: NFS/HDFS Simulator)
+  - **Thuộc chương**: Bài giảng 12 (Lecture 12 — Distributed File System: NFS/HDFS Simulator) | Giáo trình *Distributed Systems: Principles and Paradigms (2nd Ed.)*: **Chapter 11 – Distributed File Systems** (Mục 11.1 Architecture, Mục 11.3–11.4 RPCs & Naming in NFS, Mục 11.5–11.6 Semantics of File Sharing & Caching/Replication, tr. 491–528)
   - **Mô tả bài tập như đã giao**: Xây dựng VFS/Metadata Server qua TCP Sockets và 3 Client triển khai NFS Opaque File Handle (`0x...`) kèm bảng tra cứu đường dẫn VFS, bộ đệm cục bộ theo ngữ nghĩa Close-to-Open có kiểm tra hết hạn TTL theo `mtime` và vô hiệu hóa cache, cùng phân mảnh khối HDFS nhân bản 2x trên 3 DataNode tự động tái nhân bản khôi phục khi `DataNode_2` gặp lỗi. Sản phẩm gồm: mã nguồn Server & Client, dữ liệu mẫu (`sample_files.json`), khối lưu trữ `datanodes/`, nhật ký RPC và báo cáo (`REPORT_Lab12.pdf`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
     - [dfs_sim.py](dfs_sim.py) — TCP VFS/Metadata Server (File Handle, HDFS 2x) và 3 NFSClient (Close-to-Open TTL)

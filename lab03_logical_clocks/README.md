@@ -12,7 +12,7 @@
 ## (B) Mô tả bài tập, hướng dẫn cài đặt và minh chứng chạy chương trình
 
 - **Thông tin mô tả bài tập**:
-  - **Thuộc chương**: Chương 03 (Lecture 03 — Logical Clock Simulator)
+  - **Thuộc chương**: Bài giảng 03 (Lecture 03 — Logical Clock Simulator) | Giáo trình *Distributed Systems: Principles and Paradigms (2nd Ed.)*: **Chapter 6 – Synchronization** (Mục 6.2 Logical Clocks: 6.2.1 Lamport's Logical Clocks & 6.2.2 Vector Clocks, tr. 244–252)
   - **Mô tả bài tập như đã giao**: Xây dựng bộ mô phỏng gồm 3 tiến trình luồng song song (`P0`, `P1`, `P2`) giao tiếp qua hàng đợi an toàn luồng (`queue.Queue`), cài đặt đồng thời đồng hồ Lamport và đồng hồ Vector kích thước 3, tự động phát hiện và ghi nhật ký xung đột đồng thời bằng toán tử song song (`||`). Sản phẩm gồm: mã nguồn đa luồng, dữ liệu mẫu (`sample_events.json`), nhật ký sự kiện & xung đột và báo cáo (`REPORT_Lab03.pdf`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
     - [simulator.py](simulator.py) — 3 luồng tiến trình P0, P1, P2 giao tiếp qua queue.Queue với Lamport & Vector Clocks

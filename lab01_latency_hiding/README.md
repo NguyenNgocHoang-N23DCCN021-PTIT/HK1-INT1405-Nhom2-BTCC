@@ -12,7 +12,7 @@
 ## (B) Mô tả bài tập, hướng dẫn cài đặt và minh chứng chạy chương trình
 
 - **Thông tin mô tả bài tập**:
-  - **Thuộc chương**: Chương 01 (Lecture 01 — Client-Server Form-Validation Split Layout)
+  - **Thuộc chương**: Bài giảng 01 (Lecture 01 — Client-Server Form-Validation Split Layout) | Giáo trình *Distributed Systems: Principles and Paradigms (2nd Ed.)*: **Chapter 1 – Introduction** (Mục 1.2.4 Scalability / Hiding Communication Latencies, tr. 9–15), **Chapter 2 – Architectures** & **Chapter 3 – Processes** (Mục 3.5.1 Code Migration, tr. 103–107)
   - **Mô tả bài tập như đã giao**: Thiết kế kiến trúc phân tách Client–Server đẩy kiểm tra hợp lệ biểu mẫu xuống phía Client nhằm ẩn độ trễ WAN (giảm số vòng truyền đồng bộ RTT), định nghĩa rõ ranh giới giao diện Client–Server và bảo đảm kiểm tra lại có thẩm quyền tại Server để chống giả mạo / trường hợp biên. Sản phẩm gồm: mã nguồn mô phỏng TCP Client–Server, dữ liệu mẫu (`sample_forms.json`), sơ đồ kiến trúc, lập luận ẩn độ trễ, báo cáo (`REPORT_Lab01.pdf`, `REPORT.md`) và ảnh minh chứng.
   - **Tệp trong thư mục bài tập**:
     - [server.py](server.py) — TCP Server mô phỏng WAN RTT, cấp mã Validator (SHA-256) và kiểm tra lại có thẩm quyền

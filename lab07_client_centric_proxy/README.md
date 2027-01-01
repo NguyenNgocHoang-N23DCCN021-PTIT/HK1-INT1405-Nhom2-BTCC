@@ -12,7 +12,7 @@
 ## (B) Mô tả bài tập, hướng dẫn cài đặt và minh chứng chạy chương trình
 
 - **Thông tin mô tả bài tập**:
-  - **Thuộc chương**: Chương 07 (Lecture 07 — Client-Centric Session Proxy Simulator)
+  - **Thuộc chương**: Bài giảng 07 (Lecture 07 — Client-Centric Session Proxy Simulator) | Giáo trình *Distributed Systems: Principles and Paradigms (2nd Ed.)*: **Chapter 7 – Consistency and Replication** (Mục 7.3 Client-Centric Consistency Models, tr. 289–295 & Mục 7.5.5 Implementing Client-Centric Consistency, tr. 315–317)
   - **Mô tả bài tập như đã giao**: Xây dựng tầng Client Session Proxy giữa ứng dụng Client và 3 bản sao lưu trữ TCP (`S1`, `S2`, `S3`) theo dõi cặp vector phiên (`V_read`, `V_write`) nhằm cưỡng chế tính chất Read-Your-Writes và Monotonic Reads; tự động tạm dừng lệnh đọc khi gặp bản sao cũ, kéo Write-Set còn thiếu và phục hồi nhất quán. Sản phẩm gồm: mã nguồn Proxy & 3 bản sao, dữ liệu mẫu (`sample_session.json`), nhật ký phục hồi và báo cáo (`REPORT_Lab07.pdf`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
     - [proxy_sim.py](proxy_sim.py) — 3 bản sao TCP (S1..S3) và ClientSessionProxy theo dõi V_read/V_write, kéo Write-Set bù

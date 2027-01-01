@@ -12,7 +12,7 @@
 ## (B) Mô tả bài tập, hướng dẫn cài đặt và minh chứng chạy chương trình
 
 - **Thông tin mô tả bài tập**:
-  - **Thuộc chương**: Chương 02 (Lecture 02 — Communication & Naming Lab: RPC / DNS)
+  - **Thuộc chương**: Bài giảng 02 (Lecture 02 — Communication & Naming Lab: RPC / DNS) | Giáo trình *Distributed Systems: Principles and Paradigms (2nd Ed.)*: **Chapter 4 – Communication** (Mục 4.2 Remote Procedure Call, tr. 115–134) & **Chapter 5 – Naming** (Mục 5.3 Structured Naming / DNS, tr. 195–215)
   - **Mô tả bài tập như đã giao**: Cấu hình cặp RPC Client–Server Stub đóng gói nhị phân Big-Endian và hệ thống vùng DNS phân cấp gồm các bản ghi tài nguyên `A`, `NS`, `CNAME`; kiểm chứng luồng gọi RPC đầu–cuối và phân giải DNS Lặp (Iterative) so với Đệ quy có bộ đệm (Recursive + Cache HIT). Sản phẩm gồm: mã nguồn `rpc_stub.py`, `dns_resolver.py`, cấu hình `dns_zones.json`, dữ liệu mẫu, nhật ký truy vấn và báo cáo (`REPORT_Lab02.pdf`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
     - [rpc_stub.py](rpc_stub.py) — RPC Client Stub & Server Stub tuần tự hóa nhị phân Big-Endian qua TCP
