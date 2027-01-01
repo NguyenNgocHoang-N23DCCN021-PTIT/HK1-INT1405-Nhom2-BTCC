@@ -21,7 +21,7 @@
     - [test_lab07.py](test_lab07.py) — Bộ 2 kiểm thử tự động unittest
     - [REPORT.md](REPORT.md) — Báo cáo chi tiết lý thuyết, kiến trúc & thực nghiệm (xem trực tiếp trên GitHub)
     - [REPORT_Lab07.docx](REPORT_Lab07.docx) — Bản báo cáo Word chuẩn in ấn
-    - [igures/](figures/) — 3 sơ đồ minh họa: [Hình 7.1](figures/fig0_theory.png) (lý thuyết), [Hình 7.2](figures/fig1_arch.png) (kiến trúc), [Hình 7.3](figures/fig2_metrics.png) (đánh giá)
+    - [figures/](figures/) — 3 sơ đồ minh họa: [Hình 7.1](figures/fig0_theory.png) (lý thuyết), [Hình 7.2](figures/fig1_arch.png) (kiến trúc), [Hình 7.3](figures/fig2_metrics.png) (đánh giá)
     - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
     - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 

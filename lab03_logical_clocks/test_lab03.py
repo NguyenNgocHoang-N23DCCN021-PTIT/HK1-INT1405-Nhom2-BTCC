@@ -13,7 +13,7 @@ from simulator import (
 
 class TestLab03LogicalClocks(unittest.TestCase):
     def test_vector_causality_and_concurrency_operators(self):
-        # From Lecture 03 Slide 50
+        # Canonical causality & concurrency verification vectors (a -> b, a || c)
         va, vb, vc = [2, 1, 3], [3, 1, 4], [2, 2, 2]
         self.assertTrue(vc_happens_before(va, vb))
         self.assertFalse(vc_concurrent(va, vb))

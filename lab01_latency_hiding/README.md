@@ -22,7 +22,7 @@
     - [sample_forms.json](sample_forms.json) — Dữ liệu mẫu gồm 10 biểu mẫu đăng ký và 4 ca giả mạo/biên
     - [REPORT.md](REPORT.md) — Báo cáo chi tiết lý thuyết, kiến trúc & thực nghiệm (xem trực tiếp trên GitHub)
     - [REPORT_Lab01.docx](REPORT_Lab01.docx) — Bản báo cáo Word chuẩn in ấn
-    - [igures/](figures/) — 3 sơ đồ minh họa: [Hình 1.1](figures/fig0_theory.png) (lý thuyết), [Hình 1.2](figures/fig1_arch.png) (kiến trúc), [Hình 1.3](figures/fig2_metrics.png) (đánh giá)
+    - [figures/](figures/) — 3 sơ đồ minh họa: [Hình 1.1](figures/fig0_theory.png) (lý thuyết), [Hình 1.2](figures/fig1_arch.png) (kiến trúc), [Hình 1.3](figures/fig2_metrics.png) (đánh giá)
     - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
     - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 
