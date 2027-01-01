@@ -1,0 +1,48 @@
+$ python main.py --demo
+==============================================================================
+  LAB 07: CLIENT-CENTRIC CONSISTENCY SESSION PROXY SIMULATOR
+  Replicas: S1, S2, S3 (TCP Sockets) | Guarantees: Read-Your-Writes & Monotonic Reads
+==============================================================================
+
+[SCENARIO 1] Read-Your-Writes Enforcement (Routing to Stale Replica S2)
+------------------------------------------------------------------------------
+[CLIENT] Write W1 (Profile Name = 'Alice') -> Sent to Server S1
+[S1] Write ACK | Client V_write updated to (1, 0, 0)
+[SYSTEM] Routing Client Read R1 to Server S2... S2 Clock = (0, 0, 0)
+[PROXY] Validation Failed! S2 Clock (0,0,0) < Client V_write (1,0,0)
+[PROXY] Fetching missing Write Set W1 from S1 -> Applying to S2...
+[S2] State Updated to (1, 0, 0) | Read R1 Executed -> Returns 'Alice'
+[CLIENT] Read-Your-Writes Guarantee Preserved!
+
+[SCENARIO 2] Monotonic Reads Enforcement (Routing to Stale Replica S3)
+------------------------------------------------------------------------------
+  [EXTERNAL] Another client updated S2: Profile Name = 'Alice_v2' (Clock = (1, 1, 0))
+[SYSTEM] Routing Client Read R2 to Server S2... S2 Clock = (1, 1, 0)
+[S2] State Updated to (1, 1, 0) | Read R2 Executed -> Returns 'Alice_v2'
+[SYSTEM] Routing Client Read R3 to Server S3... S3 Clock = (0, 0, 0)
+[PROXY] Validation Failed! S3 Clock (0,0,0) < Client V_read (1,1,0)
+[PROXY] Fetching missing Write Set W1 from S1 -> Applying to S3...
+[PROXY] Fetching missing Write Set W1 from S2 -> Applying to S3...
+[S3] State Updated to (1, 1, 0) | Read R3 Executed -> Returns 'Alice_v2'
+[CLIENT] Monotonic Reads Guarantee Preserved!
+
+[SCENARIO 3] Session Vector Validation Check: V_read = (4, 2)
+------------------------------------------------------------------------------
+  S1 Clock=(4, 1) >= V_read=(4, 2)? False -> STALE (Stall & Fetch Write Set)
+  S2 Clock=(5, 3) >= V_read=(4, 2)? True -> FRESH (Serve Directly)
+
+[SUMMARY] Final Session Vectors & Replica Clocks:
+------------------------------------------------------------------------------
+  Client V_write = (1, 0, 0) | Client V_read = (1, 1, 0)
+  Replica S1: Clock=(1, 0, 0) | Store={'Profile Name': 'Alice'}
+  Replica S2: Clock=(1, 1, 0) | Store={'Profile Name': 'Alice_v2'}
+  Replica S3: Clock=(1, 1, 0) | Store={'Profile Name': 'Alice_v2'}
+
+$ python -m unittest discover -v
+test_monotonic_reads_prevents_backward_time_on_stale_s3 (test_lab07.TestLab07ClientCentricProxy.test_monotonic_reads_prevents_backward_time_on_stale_s3) ... ok
+test_read_your_writes_fetches_missing_writes_to_stale_replica (test_lab07.TestLab07ClientCentricProxy.test_read_your_writes_fetches_missing_writes_to_stale_replica) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.136s
+
+OK

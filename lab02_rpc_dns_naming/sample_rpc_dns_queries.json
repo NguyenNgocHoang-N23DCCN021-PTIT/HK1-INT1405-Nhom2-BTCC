@@ -1,0 +1,12 @@
+{
+  "description": "Sample RPC calls and DNS hierarchical zone queries for Lab 02 (RPC Stub & DNS Resolution)",
+  "rpc_tests": {
+    "add": [1405, 2027],
+    "register": {"name": "auth.ptithcm", "ip": "10.14.5.50", "port": 9000}
+  },
+  "dns_queries": [
+    "www.cs.ptithcm.edu.vn",
+    "api.cs.ptithcm.edu.vn",
+    "portal.ptithcm.edu.vn"
+  ]
+}

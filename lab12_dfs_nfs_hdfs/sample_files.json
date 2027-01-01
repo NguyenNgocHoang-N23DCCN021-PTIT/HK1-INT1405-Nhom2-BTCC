@@ -1,0 +1,10 @@
+{
+  "description": "Sample VFS file payload, Close-to-Open TTL, and HDFS chunk replication params for Lab 12",
+  "vfs_path": "/docs/file.txt",
+  "chunk_size": 32,
+  "replication_factor": 2,
+  "cache_ttl_sec": 0.35,
+  "initial_content": "Initial Distributed Systems Lab 12 file content stored across HDFS chunks.",
+  "updated_content": "UPDATED BY CLIENT_2: Close-to-Open flushed this multi-chunk payload across HDFS DataNodes!",
+  "failed_datanode": "DataNode_2"
+}

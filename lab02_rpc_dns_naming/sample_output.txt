@@ -1,0 +1,54 @@
+$ python main.py --demo
+==============================================================================
+  LAB 02: COMMUNICATION & NAMING LAB (BINARY RPC STUB & HIERARCHICAL DNS)
+==============================================================================
+
+[PART A] Binary RPC Client/Server Stub (Big-Endian Parameter Marshaling over TCP)
+------------------------------------------------------------------------------
+  [RPC CLIENT STUB] Call #1 ADD(1405, 2027) | Big-Endian Wire (17B): 00 00 00 0D 01 00 00 00 01 00 00 05 7D 00 00 07 EB
+  [RPC SERVER STUB] Unmarshaled ADD(req=1, a=1405, b=2027) -> 3432
+  [RPC RESULT] add(1405, 2027) = 3432
+  [RPC CLIENT STUB] Call #2 REGISTER('auth.ptithcm', '10.14.5.50', 9000) | Big-Endian Wire (37B): 00 00 00 21 02 00 00 00 02 00 0C 61 75 74 68 2E 70 74 69
+  [RPC SERVER STUB] Unmarshaled REGISTER(req=2, 'auth.ptithcm' -> 10.14.5.50:9000)
+  [RPC CLIENT STUB] Call #3 LOOKUP('auth.ptithcm') | Big-Endian Wire (23B): 00 00 00 13 03 00 00 00 03 00 0C 61 75 74 68 2E 70 74 69
+  [RPC SERVER STUB] LOOKUP(req=3, 'auth.ptithcm') -> 10.14.5.50:9000
+  [RPC RESULT] register_service -> True | lookup_service('auth.ptithcm') -> ('10.14.5.50', 9000)
+
+[PART B] Hierarchical DNS Zone Resolution (A, NS, CNAME — Iterative vs. Recursive)
+------------------------------------------------------------------------------
+[ITERATIVE] Client resolving 'www.cs.ptithcm.edu.vn.' (A record):
+  Step 1: Client -> a.root-servers.net (.) => REFERRAL NS ns1.vnnic.vn (203.119.8.106) for zone 'vn.'
+  Step 2: Client -> ns1.vnnic.vn (vn.) => REFERRAL NS ns1.ptithcm.edu.vn (115.79.35.10) for zone 'ptithcm.edu.vn.'
+  Step 3: Client -> ns1.ptithcm.edu.vn (ptithcm.edu.vn.) => REFERRAL NS ns1.cs.ptithcm.edu.vn (10.14.5.2) for zone 'cs.ptithcm.edu.vn.'
+  Step 4: Client -> ns1.cs.ptithcm.edu.vn (cs.ptithcm.edu.vn.) => CNAME 'www.cs.ptithcm.edu.vn.' -> 'web01.cs.ptithcm.edu.vn.' (chasing canonical name)
+  Step 5: Client -> ns1.cs.ptithcm.edu.vn (cs.ptithcm.edu.vn.) => ANSWER A web01.cs.ptithcm.edu.vn. = 10.14.5.21 (TTL=600s)
+  => Iterative Final IP (www.cs.ptithcm.edu.vn): 10.14.5.21
+
+[RECURSIVE] Client -> LocalResolver for 'www.cs.ptithcm.edu.vn.':
+  -> a.root-servers.net delegates 'www.cs.ptithcm.edu.vn.' recursively to ns1.vnnic.vn (vn.)
+    -> ns1.vnnic.vn delegates 'www.cs.ptithcm.edu.vn.' recursively to ns1.ptithcm.edu.vn (ptithcm.edu.vn.)
+      -> ns1.ptithcm.edu.vn delegates 'www.cs.ptithcm.edu.vn.' recursively to ns1.cs.ptithcm.edu.vn (cs.ptithcm.edu.vn.)
+        -> ns1.cs.ptithcm.edu.vn CNAME 'www.cs.ptithcm.edu.vn.' -> 'web01.cs.ptithcm.edu.vn.' (resolving canonical target)
+          <- ns1.cs.ptithcm.edu.vn ANSWER A web01.cs.ptithcm.edu.vn. = 10.14.5.21 (TTL=600s)
+  [CACHE STORE] LocalResolver cached 'www.cs.ptithcm.edu.vn.' -> 10.14.5.21 and replied to Client.
+[RECURSIVE] Client -> LocalResolver for 'www.cs.ptithcm.edu.vn.':
+  [CACHE HIT] LocalResolver returns cached A www.cs.ptithcm.edu.vn. = 10.14.5.21 (0 upstream hops!)
+  => Recursive Final IP: 10.14.5.21 (2nd query Cache HIT: 10.14.5.21)
+  => Direct A Record Check (api.cs.ptithcm.edu.vn): 10.14.5.22
+
+[PART C] Verification Summary (Communication & Naming Behavior)
+------------------------------------------------------------------------------
+  1. RPC Marshaling : Big-Endian TCP frames (!IBI) compactly marshal ADD(17B), LOOKUP(23B), REGISTER(37B).
+  2. DNS Iterative  : Client follows 3 NS referrals + CNAME alias -> A record (5 upstream hops).
+  3. DNS Recursive  : Local resolver caches TTL answer -> 2nd query resolves in 0 upstream hops (Cache HIT).
+
+$ python -m unittest discover -v
+test_dns_direct_a_alias_and_nxdomain (test_lab02.TestLab02CommunicationAndNaming.test_dns_direct_a_alias_and_nxdomain) ... ok
+test_dns_iterative_resolution_ns_cname_and_a_records (test_lab02.TestLab02CommunicationAndNaming.test_dns_iterative_resolution_ns_cname_and_a_records) ... ok
+test_dns_recursive_resolution_and_cache_hit (test_lab02.TestLab02CommunicationAndNaming.test_dns_recursive_resolution_and_cache_hit) ... ok
+test_rpc_stub_big_endian_marshaling_end_to_end (test_lab02.TestLab02CommunicationAndNaming.test_rpc_stub_big_endian_marshaling_end_to_end) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.029s
+
+OK

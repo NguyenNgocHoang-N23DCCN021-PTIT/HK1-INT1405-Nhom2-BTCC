@@ -1,0 +1,53 @@
+{
+  "description": "Sample Gifford Quorum configurations for Lecture 06 Attendance Lab",
+  "profiles": [
+    {
+      "name": "Read-Heavy (Fast Reads)",
+      "N": 5,
+      "NR": 1,
+      "NW": 5,
+      "expected_valid": true,
+      "notes": "Single-replica reads (tolerates 4 read crashes), all-replica writes (tolerates 0 write crashes)."
+    },
+    {
+      "name": "Balanced Majority Quorum",
+      "N": 5,
+      "NR": 3,
+      "NW": 3,
+      "expected_valid": true,
+      "notes": "Symmetric read/write majority; tolerates up to 2 simultaneous replica crashes."
+    },
+    {
+      "name": "Write-Heavy (Min NW, N=5)",
+      "N": 5,
+      "NR": 4,
+      "NW": 3,
+      "expected_valid": true,
+      "notes": "Minimizes write quorum to majority (NW=3, tolerates 2 write crashes) while reading 4 replicas."
+    },
+    {
+      "name": "Balanced Majority (N=7)",
+      "N": 7,
+      "NR": 4,
+      "NW": 4,
+      "expected_valid": true,
+      "notes": "7-node cluster tolerating up to 3 simultaneous crashes for both reads and writes."
+    },
+    {
+      "name": "Invalid Split-Brain (2, 2)",
+      "N": 5,
+      "NR": 2,
+      "NW": 2,
+      "expected_valid": false,
+      "notes": "Fails BOTH Rule 1 (2+2 <= 5) and Rule 2 (2 <= 2.5): allows stale reads and split-brain writes."
+    },
+    {
+      "name": "Invalid Write-Write (4, 2)",
+      "N": 5,
+      "NR": 4,
+      "NW": 2,
+      "expected_valid": false,
+      "notes": "Passes Rule 1 (4+2 > 5) but FAILS Rule 2 (2 <= 2.5): two disjoint writes can commit concurrently."
+    }
+  ]
+}

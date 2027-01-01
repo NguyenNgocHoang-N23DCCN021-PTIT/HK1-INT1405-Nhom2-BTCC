@@ -1,0 +1,22 @@
+{
+  "description": "Sample client-centric session scenarios and vector validation checks for Lab 07",
+  "ryw_scenario": {
+    "write_replica": "S1",
+    "read_replica": "S2",
+    "key": "Profile Name",
+    "value": "Alice"
+  },
+  "monotonic_reads_scenario": {
+    "external_write_replica": "S2",
+    "key": "Profile Name",
+    "updated_value": "Alice_v2",
+    "stale_read_replica": "S3"
+  },
+  "vector_validation_check": {
+    "v_read": [4, 2],
+    "replicas": {
+      "S1": [4, 1],
+      "S2": [5, 3]
+    }
+  }
+}

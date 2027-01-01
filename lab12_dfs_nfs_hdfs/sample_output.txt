@@ -1,0 +1,40 @@
+$ python main.py --demo
+==============================================================================
+  LAB 12: DISTRIBUTED FILE SYSTEM (NFS / HDFS PROTOCOL) SIMULATOR
+  Features: VFS File Handles, Close-to-Open Caching + TTL, HDFS 2x Recovery
+==============================================================================
+
+[STEP 1] VFS File Handle Lookup & Initial Local Caching
+------------------------------------------------------------------------------
+[CLIENT_1] LOOKUP path='/docs/file.txt' -> Obtained FileHandle 0x01FE61.
+[CLIENT_1] OPEN -> Fetched Attributes (mtime=17000000). Cached locally.
+  [CLIENT_1] Cached Content: 'Initial Distributed Systems Lab 12 file content stored across HDFS chunks.'
+[CLIENT_1] READ -> Cache HIT (within TTL 0.35s).
+
+[STEP 2] Concurrent Write by CLIENT_2 & Close-to-Open TTL Invalidation
+------------------------------------------------------------------------------
+[CLIENT_2] LOOKUP path='/docs/file.txt' -> Obtained FileHandle 0x01FE61.
+[CLIENT_2] WRITE+CLOSE FileHandle 0x01FE61 -> Modified server file (mtime=17000050, HDFS Chunks=[104, 105, 106]).
+[CLIENT_1] READ -> TTL expired. Re-validated mtime (17000050 != 17000000). Local cache invalidated!
+  [CLIENT_1] Fresh Content (invalidated=True): 'UPDATED BY CLIENT_2: Close-to-Open flushed this multi-chunk payload across HDFS DataNodes!'
+
+[STEP 3] HDFS 2x Chunk Placement & DataNode_2 Crash Recovery
+------------------------------------------------------------------------------
+  Before Failure Chunk Map: {101: ['DataNode_1', 'DataNode_2'], 102: ['DataNode_2', 'DataNode_3'], 103: ['DataNode_3', 'DataNode_1'], 104: ['DataNode_1', 'DataNode_2'], 105: ['DataNode_2', 'DataNode_3'], 106: ['DataNode_3', 'DataNode_1']}
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 101 from DataNode_1 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 102 from DataNode_3 to DataNode_1 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 104 from DataNode_1 to DataNode_3 (2x restored).
+[HDFS_MASTER] DataNode_2 failed! Re-replicating Chunk 105 from DataNode_3 to DataNode_1 (2x restored).
+  After Recovery Chunk Map: {101: ['DataNode_1', 'DataNode_3'], 102: ['DataNode_3', 'DataNode_1'], 103: ['DataNode_3', 'DataNode_1'], 104: ['DataNode_1', 'DataNode_3'], 105: ['DataNode_3', 'DataNode_1'], 106: ['DataNode_3', 'DataNode_1']}
+[CLIENT_3] LOOKUP path='/docs/file.txt' -> Obtained FileHandle 0x01FE61.
+[CLIENT_3] OPEN -> Fetched Attributes (mtime=17000050). Cached locally.
+  [CLIENT_3] Read Intact File After DataNode_2 Crash: 'UPDATED BY CLIENT_2: Close-to-Open flushed this multi-chunk payload across HDFS DataNodes!'
+
+$ python -m unittest discover -v
+test_hdfs_2x_replication_and_datanode_failure_recovery (test_lab12.TestLab12DFSNFSHDFS.test_hdfs_2x_replication_and_datanode_failure_recovery) ... ok
+test_nfs_lookup_and_close_to_open_ttl_invalidation (test_lab12.TestLab12DFSNFSHDFS.test_nfs_lookup_and_close_to_open_ttl_invalidation) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.321s
+
+OK

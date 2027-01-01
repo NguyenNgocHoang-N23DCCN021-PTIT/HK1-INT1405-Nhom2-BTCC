@@ -1,0 +1,39 @@
+{
+  "zones": {
+    ".": {
+      "server": "a.root-servers.net",
+      "ip": "198.41.0.4",
+      "records": [
+        {"name": "vn.", "type": "NS", "value": "ns1.vnnic.vn", "ttl": 86400},
+        {"name": "ns1.vnnic.vn", "type": "A", "value": "203.119.8.106", "ttl": 86400}
+      ]
+    },
+    "vn.": {
+      "server": "ns1.vnnic.vn",
+      "ip": "203.119.8.106",
+      "records": [
+        {"name": "ptithcm.edu.vn.", "type": "NS", "value": "ns1.ptithcm.edu.vn", "ttl": 3600},
+        {"name": "ns1.ptithcm.edu.vn", "type": "A", "value": "115.79.35.10", "ttl": 3600}
+      ]
+    },
+    "ptithcm.edu.vn.": {
+      "server": "ns1.ptithcm.edu.vn",
+      "ip": "115.79.35.10",
+      "records": [
+        {"name": "cs.ptithcm.edu.vn.", "type": "NS", "value": "ns1.cs.ptithcm.edu.vn", "ttl": 1800},
+        {"name": "ns1.cs.ptithcm.edu.vn", "type": "A", "value": "10.14.5.2", "ttl": 1800},
+        {"name": "mail.ptithcm.edu.vn.", "type": "A", "value": "115.79.35.25", "ttl": 1800},
+        {"name": "portal.ptithcm.edu.vn.", "type": "CNAME", "value": "mail.ptithcm.edu.vn.", "ttl": 1800}
+      ]
+    },
+    "cs.ptithcm.edu.vn.": {
+      "server": "ns1.cs.ptithcm.edu.vn",
+      "ip": "10.14.5.2",
+      "records": [
+        {"name": "www.cs.ptithcm.edu.vn.", "type": "CNAME", "value": "web01.cs.ptithcm.edu.vn.", "ttl": 600},
+        {"name": "web01.cs.ptithcm.edu.vn.", "type": "A", "value": "10.14.5.21", "ttl": 600},
+        {"name": "api.cs.ptithcm.edu.vn.", "type": "A", "value": "10.14.5.22", "ttl": 600}
+      ]
+    }
+  }
+}

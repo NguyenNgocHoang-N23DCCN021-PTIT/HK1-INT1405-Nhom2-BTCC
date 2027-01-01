@@ -1,0 +1,22 @@
+{
+  "description": "Sample registration form payloads and tampering/edge-case payloads for Lab 01 (Latency Hiding)",
+  "default_wan_rtt_ms": 100.0,
+  "submissions": [
+    {"username": "ab", "email": "bad-email", "password": "123", "phone": "123", "age": "10"},
+    {"username": "alice_01", "email": "alice@invalid", "password": "Password1", "phone": "0912345678", "age": 22},
+    {"username": "alice_01", "email": "alice@ptit.edu.vn", "password": "weakpassword", "phone": "0912345678", "age": 22},
+    {"username": "alice_01", "email": "alice@ptit.edu.vn", "password": "Password1", "phone": "abc-phone", "age": 22},
+    {"username": "alice_01", "email": "alice@ptit.edu.vn", "password": "Password1", "phone": "0912345678", "age": "NaN"},
+    {"username": "alice_01", "email": "alice@ptit.edu.vn", "password": "Password1", "phone": "0912345678", "age": 22},
+    {"username": "b@d!user", "email": "bob@ptit.edu.vn", "password": "BobPass99", "phone": "0987654321", "age": 25},
+    {"username": "bob_ds2026", "email": "bob@ptit.edu.vn", "password": "BobPass99", "phone": "0987654321", "age": 25},
+    {"username": "charlie", "email": "charlie@ptit.edu.vn", "password": "nocaps123", "phone": "0900112233", "age": 21},
+    {"username": "charlie_99", "email": "charlie@ptit.edu.vn", "password": "Charlie99", "phone": "0900112233", "age": 21}
+  ],
+  "tamper_edge_cases": [
+    {"label": "Bypassed malformed payload", "payload": {"username": "x!", "email": "not-email", "password": "123", "phone": "bad", "age": 9}},
+    {"label": "Duplicate username attack", "payload": {"username": "alice_01", "email": "dup@ptit.edu.vn", "password": "ValidPass9", "phone": "0912345678", "age": 20}},
+    {"label": "Lower-bound age edge (12)", "payload": {"username": "young_user", "email": "y@ptit.edu.vn", "password": "ValidPass9", "phone": "0912345678", "age": 12}},
+    {"label": "Upper-bound age edge (121)", "payload": {"username": "old_user99", "email": "o@ptit.edu.vn", "password": "ValidPass9", "phone": "0912345678", "age": 121}}
+  ]
+}
