@@ -27,7 +27,7 @@
     - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
     - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 
-  **Bảng tiêu chí chấm điểm**:
+  **Bảng đối chiếu các tiêu chí của bài tập**:
 
   > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 2.1, Hình 2.2, Hình 2.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản Word [REPORT_Lab02.docx](REPORT_Lab02.docx). Xem nhanh từng sơ đồ: [Hình 2.1](figures/fig0_theory.png) · [Hình 2.2](figures/fig1_arch.png) · [Hình 2.3](figures/fig2_metrics.png).
 
