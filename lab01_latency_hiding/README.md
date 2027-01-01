@@ -15,7 +15,7 @@
     - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
     - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
 
-  **Bảng tiêu chí chấm điểm (Full Grading Rubric — 10 điểm)**:
+  **Bảng tiêu chí chấm điểm**:
 
 | Mốc % & Tiêu chí chấm điểm | Cơ sở lý thuyết | Bằng chứng thực nghiệm |
 |---|---|---|
