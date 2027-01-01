@@ -1,7 +1,7 @@
 # Lab 12: Distributed File System Simulator — NFS & HDFS
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 12: Distributed File Systems (Lect12_distributed_file_systems.pdf — GV. Lê Hà Thanh)`
+- **Bài giảng tham chiếu**: `Lecture 12: Distributed File Systems (Lect12_distributed_file_systems.pdf — Bài giảng của Thầy Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản PDF chuẩn in ấn**: [REPORT_Lab12.pdf](REPORT_Lab12.pdf)
@@ -17,8 +17,8 @@
 
 Hình 12.1 mô tả lưu đồ quyết định bộ đệm phía Client theo ngữ nghĩa NFS Close-to-Open và kiểm tra hết hạn TTL qua mtime, liên kết trực tiếp với sự kiện WRITE+CLOSE từ Client khác (còn kiến trúc phân mảnh HDFS 2x được minh họa tách biệt ở Hình 12.2) [1], [3], [5]:
 
-![Hình 12.1: Lưu đồ quyết định bộ đệm NFS Close-to-Open và xác thực mtime TTL [1], [3].](figures/fig0_theory.png)
-*Hình 12.1: Lưu đồ quyết định bộ đệm NFS Close-to-Open và xác thực mtime TTL [1], [3].*
+![Hình 12.1: Lưu đồ quyết định bộ đệm NFS Close-to-Open và xác thực mtime TTL.](figures/fig0_theory.png)
+*Hình 12.1: Lưu đồ quyết định bộ đệm NFS Close-to-Open và xác thực mtime TTL.*
 
 - **Lý thuyết NFS File Handle & Tra cứu VFS (30%): **Tầng VFS ánh xạ đường dẫn thành Opaque File Handle (0x...) bất biến, giúp máy chủ NFS phục vụ không trạng thái các lời gọi LOOKUP, GETATTR, READ và WRITE [1], [3].
 - **Lý thuyết Close-to-Open Caching & TTL mtime (30%): **Theo lưu đồ Hình 12.1, phép đọc trong hạn TTL trả ngay từ bộ đệm (0 RPC); khi hết TTL, Client gọi GETATTR đối chiếu mtime và tự vô hiệu hóa cache nếu có Client khác vừa WRITE+CLOSE [1], [3].
@@ -84,7 +84,7 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 11 (Distributed File Systems, pp. 495–525).
-[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 12: Distributed File Systems (Lect12_distributed_file_systems.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
+[2] Bài giảng của Thầy Lê Hà Thanh (2026). Môn học phần INT1405 – Hệ thống Phân tán, Lecture 12: Distributed File Systems (Lect12_distributed_file_systems.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Sandberg, R., et al. (1985). Sun Network Filesystem. USENIX Summer Conf., 119–130.
 [4] Ghemawat, S., Gobioff, H., & Leung, S. T. (2003). Google File System. ACM SOSP '03, 29–43.
 [5] Shvachko, K., et al. (2010). Hadoop Distributed File System. IEEE MSST '10, 1–10.

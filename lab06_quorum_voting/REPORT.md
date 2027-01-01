@@ -1,7 +1,7 @@
 # Lab 06: Quorum-Based Key-Value Store — Quy Tắc Biểu Quyết Gifford
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 06: Consistency and Replication (Lect06_consistency_and_replication.pdf — GV. Lê Hà Thanh)`
+- **Bài giảng tham chiếu**: `Lecture 06: Consistency and Replication (Lect06_consistency_and_replication.pdf — Bài giảng của Thầy Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản PDF chuẩn in ấn**: [REPORT_Lab06.pdf](REPORT_Lab06.pdf)
@@ -17,8 +17,8 @@
 
 Để minh họa trực quan nguyên lý Dirichlet bảo toàn nhất quán của giao thức biểu quyết Gifford, Hình 6.1 biểu diễn vùng giao thoa bắt buộc giữa tập ghi–đọc (W ∩ R) và giữa hai tập ghi (W₁ ∩ W₂) [1], [3]:
 
-![Hình 6.1: Nguyên lý giao thoa tập hợp của hai bất đẳng thức Gifford Quorum [1], [3].](figures/fig0_theory.png)
-*Hình 6.1: Nguyên lý giao thoa tập hợp của hai bất đẳng thức Gifford Quorum [1], [3].*
+![Hình 6.1: Nguyên lý giao thoa tập hợp của hai bất đẳng thức Gifford Quorum.](figures/fig0_theory.png)
+*Hình 6.1: Nguyên lý giao thoa tập hợp của hai bất đẳng thức Gifford Quorum.*
 
 - **Lý thuyết hai bất đẳng thức Gifford Quorum (45%): **Quy tắc 1 (N_R + N_W > N) buộc tập đọc giao tập ghi tại ít nhất một bản sao mới nhất; Quy tắc 2 (N_W > N/2) ngăn hai phép ghi đồng thời thành công trên hai tập rời nhau [1], [3]. Với biểu quyết trọng số, điều kiện tương đương là V_R + V_W > V và V_W > V/2 [3].
 - **Lý thuyết cấu hình Đọc/Ghi & Cận chịu lỗi (35%): **Một cấu hình hợp lệ chịu tối đa (N − N_R) nút sập khi đọc và (N − N_W) nút sập khi ghi [1]. Do đó Read-Heavy (1,5) tối ưu đọc 1 nút nhưng chịu 0 lỗi ghi, Balanced (3,3) chịu đều 2 lỗi hai chiều, còn Write-Heavy (4,3) giữ ngưỡng N_W nhỏ nhất để bảo vệ chiều ghi [1], [2].
@@ -43,8 +43,8 @@ Bám sát nội dung biểu quyết Gifford Quorum và phân tích đánh đổi
 
 Mã nguồn độc lập Lab 06 gồm quorum_store.py (validate_gifford_quorum, validate_weighted_quorum và QuorumKVCluster), sample_configs.json, main.py và 4 kiểm thử test_lab06.py. Hình 6.2 đối chiếu vùng giao thoa an toàn tại R3 của cấu hình Balanced (3,3) với sự tách rời gây đọc dữ liệu cũ ở cấu hình lỗi (2,2):
 
-![Hình 6.2: Đối chiếu giao thoa hợp lệ (3,3) tại R3 và lỗi tách rời đọc dữ liệu cũ ở cấu hình (2,2) [2], [3].](figures/fig1_arch.png)
-*Hình 6.2: Đối chiếu giao thoa hợp lệ (3,3) tại R3 và lỗi tách rời đọc dữ liệu cũ ở cấu hình (2,2) [2], [3].*
+![Hình 6.2: Đối chiếu giao thoa hợp lệ (3,3) tại R3 và lỗi tách rời đọc dữ liệu cũ ở cấu hình (2,2).](figures/fig1_arch.png)
+*Hình 6.2: Đối chiếu giao thoa hợp lệ (3,3) tại R3 và lỗi tách rời đọc dữ liệu cũ ở cấu hình (2,2).*
 
 ## 5. Kết quả thực nghiệm, Số liệu & Biểu đồ đánh giá
 
@@ -87,5 +87,5 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 7 (Sec. 7.5.3 Quorum-Based Protocols, pp. 311–313).
-[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 06: Consistency and Replication (Lect06_consistency_and_replication.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
+[2] Bài giảng của Thầy Lê Hà Thanh (2026). Môn học phần INT1405 – Hệ thống Phân tán, Lecture 06: Consistency and Replication (Lect06_consistency_and_replication.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Gifford, D. K. (1979). Weighted Voting for Replicated Data. Proc. ACM SOSP '79, 150–162.

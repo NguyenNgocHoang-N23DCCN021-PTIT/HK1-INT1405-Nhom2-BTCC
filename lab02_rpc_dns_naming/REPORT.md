@@ -1,7 +1,7 @@
 # Lab 02: Communication & Naming Lab — RPC Stub & Hệ thống Vùng DNS
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 02: Communication and Naming (Lect02_Distributed_Communication_and_Naming.pdf — GV. Lê Hà Thanh)`
+- **Bài giảng tham chiếu**: `Lecture 02: Communication and Naming (Lect02_Distributed_Communication_and_Naming.pdf — Bài giảng của Thầy Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản PDF chuẩn in ấn**: [REPORT_Lab02.pdf](REPORT_Lab02.pdf)
@@ -17,8 +17,8 @@
 
 Hình 2.1 liên kết trực tiếp đường ống đóng gói khung nhị phân RPC Big-Endian (!IBI) với chuỗi ủy quyền vùng phân cấp DNS gồm các bản ghi NS, CNAME và A [1], [2]:
 
-![Hình 2.1: Đường ống đóng gói khung RPC Big-Endian và chuỗi ủy quyền vùng DNS [1], [2].](figures/fig0_theory.png)
-*Hình 2.1: Đường ống đóng gói khung RPC Big-Endian và chuỗi ủy quyền vùng DNS [1], [2].*
+![Hình 2.1: Đường ống đóng gói khung RPC Big-Endian và chuỗi ủy quyền vùng DNS.](figures/fig0_theory.png)
+*Hình 2.1: Đường ống đóng gói khung RPC Big-Endian và chuỗi ủy quyền vùng DNS.*
 
 - **Lý thuyết RPC Stub & Cấu hình Vùng DNS (40%): **Client Stub và Server Stub tuần tự hóa tham số theo thứ tự byte mạng Big-Endian (Hình 2.1A) để tương thích giữa các kiến trúc máy khác nhau [1]. Trong DNS (Hình 2.1B), mỗi vùng độc lập dùng bản ghi NS để ủy quyền máy chủ tên, CNAME ánh xạ bí danh và A trỏ địa chỉ IPv4 [1], [3].
 - **Lý thuyết Phân giải Lặp/Đệ quy & Gọi RPC đầu–cuối (40%): **Lời gọi RPC đầu–cuối truyền khung nhị phân qua TCP để gọi thủ tục từ xa như gọi hàm cục bộ [1]. Với DNS, phân giải Lặp chuyển tải truy vấn về Client để giảm tải cho Root, còn Đệ quy tận dụng bộ đệm TTL tại Local Resolver giúp các lần hỏi lặp hoàn tất trong 0 bước mạng [1], [2].
@@ -41,8 +41,8 @@ Bám sát yêu cầu cấu hình (40%) trong bài giảng Chương 02 [2], bản
 
 Trong mã nguồn độc lập Lab 02, rpc_stub.py cài đặt RPCServerStub và RPCClientStub qua TCP; dns_resolver.py đọc cây vùng từ dns_zones.json để thực thi cả hai phương thức resolve_iterative() và resolve_recursive(); main.py nạp bộ truy vấn từ sample_rpc_dns_queries.json. Hình 2.2 đối chiếu trực quan luồng phân giải DNS Lặp và Đệ quy có bộ đệm:
 
-![Hình 2.2: Đối chiếu luồng phân giải DNS Lặp (Iterative) và Đệ quy có bộ đệm (Recursive + Cache) [1], [2].](figures/fig1_arch.png)
-*Hình 2.2: Đối chiếu luồng phân giải DNS Lặp (Iterative) và Đệ quy có bộ đệm (Recursive + Cache) [1], [2].*
+![Hình 2.2: Đối chiếu luồng phân giải DNS Lặp (Iterative) và Đệ quy có bộ đệm (Recursive + Cache).](figures/fig1_arch.png)
+*Hình 2.2: Đối chiếu luồng phân giải DNS Lặp (Iterative) và Đệ quy có bộ đệm (Recursive + Cache).*
 
 ## 5. Kết quả thực nghiệm, Số liệu & Biểu đồ đánh giá
 
@@ -85,5 +85,5 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 4 (Sec. 4.2 RPC, pp. 115–130) & Ch. 5 (Sec. 5.3 Structured Naming / DNS, pp. 199–215).
-[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 02: Communication and Naming (Lect02_Distributed_Communication_and_Naming.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
+[2] Bài giảng của Thầy Lê Hà Thanh (2026). Môn học phần INT1405 – Hệ thống Phân tán, Lecture 02: Communication and Naming (Lect02_Distributed_Communication_and_Naming.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Mockapetris, P. (1987). Domain Names — Implementation and Specification (RFC 1035). IETF.

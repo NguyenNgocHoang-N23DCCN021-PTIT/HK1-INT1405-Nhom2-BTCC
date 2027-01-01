@@ -1,7 +1,7 @@
 # Lab 07: Client-Centric Session Proxy Simulator
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 07: Consistency Models in Distributed Systems (Lect07_consistency_models.pdf — GV. Lê Hà Thanh)`
+- **Bài giảng tham chiếu**: `Lecture 07: Consistency Models in Distributed Systems (Lect07_consistency_models.pdf — Bài giảng của Thầy Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản PDF chuẩn in ấn**: [REPORT_Lab07.pdf](REPORT_Lab07.pdf)
@@ -17,8 +17,8 @@
 
 Hình 7.1 trình bày biểu đồ dòng thời gian khi Client di chuyển giữa các bản sao S1, S2, S3, cho thấy cách Session Proxy tạm dừng lệnh đọc tại bản sao cũ và kéo Write Set bổ sung để bảo toàn Read-Your-Writes và Monotonic Reads [1], [3]:
 
-![Hình 7.1: Biểu đồ dòng thời gian cưỡng chế Read-Your-Writes và Monotonic Reads qua Session Proxy [1], [3].](figures/fig0_theory.png)
-*Hình 7.1: Biểu đồ dòng thời gian cưỡng chế Read-Your-Writes và Monotonic Reads qua Session Proxy [1], [3].*
+![Hình 7.1: Biểu đồ dòng thời gian cưỡng chế Read-Your-Writes và Monotonic Reads qua Session Proxy.](figures/fig0_theory.png)
+*Hình 7.1: Biểu đồ dòng thời gian cưỡng chế Read-Your-Writes và Monotonic Reads qua Session Proxy.*
 
 - **Lý thuyết theo dõi & Kiểm tra Vector phiên (40%): **Session Proxy duy trì cặp vector phiên V_write (mốc ghi mới nhất) và V_read (mốc đọc cao nhất) cho mỗi Client [1], [3]. Trước khi đọc tại S_k, Proxy kiểm điều kiện C(S_k) ≥ V_req theo từng chiều để phát hiện bản sao tụt hậu [3].
 - **Lý thuyết Monotonic Reads & Read-Your-Writes (30%): **Read-Your-Writes (C(S_k) ≥ V_write) bảo đảm Client luôn thấy dữ liệu mình vừa ghi, còn Monotonic Reads (C(S_k) ≥ V_read) ngăn đọc ngược thời gian khi đổi bản sao (bổ sung cùng hai mô hình Monotonic Writes và Writes-Follow-Reads trong họ nhất quán hướng Client) [1], [3].
@@ -85,6 +85,6 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 7 (Sec. 7.3 Client-Centric Consistency Models, pp. 289–295, 315–317).
-[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 07: Consistency Models in Distributed Systems (Lect07_consistency_models.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
+[2] Bài giảng của Thầy Lê Hà Thanh (2026). Môn học phần INT1405 – Hệ thống Phân tán, Lecture 07: Consistency Models in Distributed Systems (Lect07_consistency_models.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Terry, D. B., et al. (1994). Session Guarantees for Weakly Consistent Replicated Data. PDIS '94, 140–149.
 [4] Abadi, D. J. (2012). PACELC: Consistency Tradeoffs in Modern Distributed Databases. IEEE Computer, 45(2).

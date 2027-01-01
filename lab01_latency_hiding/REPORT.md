@@ -1,7 +1,7 @@
 # Lab 01: Client-Server Form-Validation Split Layout — Ẩn Độ Trễ WAN
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 01: An Overview of Distributed Systems (Lect01_Overview.pdf — GV. Lê Hà Thanh)`
+- **Bài giảng tham chiếu**: `Lecture 01: An Overview of Distributed Systems (Lect01_Overview.pdf — Bài giảng của Thầy Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản PDF chuẩn in ấn**: [REPORT_Lab01.pdf](REPORT_Lab01.pdf)
@@ -17,8 +17,8 @@
 
 Để biểu diễn trực quan mối liên hệ nhân quả giữa ẩn độ trễ WAN (40%), phân tách giao diện Client–Server (35%) và thẩm định chống giả mạo phía Server (25%), Hình 1.1 mô tả lưu đồ quyết định đầy đủ từ lúc người dùng nhập biểu mẫu đến khi dữ liệu được lưu hoặc bị từ chối [1], [2]:
 
-![Hình 1.1: Lưu đồ quyết định kiểm tra biểu mẫu Client–Server và nhánh thẩm định chống giả mạo [1], [2].](figures/fig0_theory.png)
-*Hình 1.1: Lưu đồ quyết định kiểm tra biểu mẫu Client–Server và nhánh thẩm định chống giả mạo [1], [2].*
+![Hình 1.1: Lưu đồ quyết định kiểm tra biểu mẫu Client–Server và nhánh thẩm định chống giả mạo.](figures/fig0_theory.png)
+*Hình 1.1: Lưu đồ quyết định kiểm tra biểu mẫu Client–Server và nhánh thẩm định chống giả mạo.*
 
 - **Lý thuyết kiến trúc & Ẩn độ trễ WAN (40%): **Do giới hạn vận tốc lan truyền tín hiệu trên mạng WAN, mỗi vòng truyền đồng bộ (RTT) tiêu tốn hàng chục đến hàng trăm mili-giây [1]. Đẩy kiểm tra cú pháp xuống máy khách (Hình 1.1) loại bỏ toàn bộ RTT thừa của các biểu mẫu lỗi, rút tổng số vòng truyền từ N_total xuống còn 1 + N_valid [1], [3].
 - **Lý thuyết phân tách Client–Server & Thiết kế giao diện (35%): **Giao diện phân ranh hai tầng độc lập: cổng GET_VALIDATOR cấp mã xác thực phi trạng thái kèm băm SHA-256 cho Client Sandbox lọc định dạng cục bộ, còn cổng REGISTER tại Server giữ độc quyền kiểm tra có trạng thái (trùng tên người dùng) và ghi lưu trữ gốc [1], [2], [3].
@@ -42,8 +42,8 @@ Bám sát yêu cầu thiết kế về phân tách giao diện (35%) và bảo m
 
 Trong mã nguồn độc lập Lab 01, server.py triển khai TCP Server mô phỏng WAN RTT = 100 ms hỗ trợ hai lệnh GET_VALIDATOR và REGISTER; client.py xác minh SHA-256 và nạp mã vào vùng Sandbox cục bộ; main.py nạp 10 biểu mẫu và 4 ca giả mạo từ sample_forms.json. Hình 1.2 đối chiếu trực tiếp kiến trúc tập trung với kiến trúc phân tách Client–Server:
 
-![Hình 1.2: Kiến trúc tập trung so với kiến trúc phân tách Client–Server kèm thẩm định chống giả mạo [1], [2].](figures/fig1_arch.png)
-*Hình 1.2: Kiến trúc tập trung so với kiến trúc phân tách Client–Server kèm thẩm định chống giả mạo [1], [2].*
+![Hình 1.2: Kiến trúc tập trung so với kiến trúc phân tách Client–Server kèm thẩm định chống giả mạo.](figures/fig1_arch.png)
+*Hình 1.2: Kiến trúc tập trung so với kiến trúc phân tách Client–Server kèm thẩm định chống giả mạo.*
 
 ## 5. Kết quả thực nghiệm, Số liệu & Biểu đồ đánh giá
 
@@ -86,5 +86,5 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết lẫn báo 
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 1 (Sec. 1.2.4 Hiding Communication Latencies, Fig. 1-4, pp. 9–15) & Ch. 3 (Sec. 3.5.1, pp. 103–107).
-[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 01: An Overview of Distributed Systems – Principles, Architectures, and Paradigms (Lect01_Overview.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
+[2] Bài giảng của Thầy Lê Hà Thanh (2026). Môn học phần INT1405 – Hệ thống Phân tán, Lecture 01: An Overview of Distributed Systems – Principles, Architectures, and Paradigms (Lect01_Overview.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Fuggetta, A., Picco, G. P., & Vigna, G. (1998). Understanding Code Mobility. IEEE TSE, 24(5), 342–361.

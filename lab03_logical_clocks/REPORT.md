@@ -1,7 +1,7 @@
 # Lab 03: Logical Clock Simulator — Lamport & Vector Clocks
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 03: Time, Physical Clocks, and Clock Synchronization (Lect03_time_and_synchronization.pdf — GV. Lê Hà Thanh)`
+- **Bài giảng tham chiếu**: `Lecture 03: Time, Physical Clocks, and Clock Synchronization (Lect03_time_and_synchronization.pdf — Bài giảng của Thầy Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản PDF chuẩn in ấn**: [REPORT_Lab03.pdf](REPORT_Lab03.pdf)
@@ -17,8 +17,8 @@
 
 Hình 3.1 trực quan hóa chuỗi cập nhật đồng hồ logic khi truyền thông điệp cùng cây quyết định phân biệt quan hệ nhân quả (a → b) với xung đột song song (a || b) [1], [3], [4]:
 
-![Hình 3.1: Luồng cập nhật đồng hồ Lamport/Vector và cây quyết định nhân quả [1], [3], [4].](figures/fig0_theory.png)
-*Hình 3.1: Luồng cập nhật đồng hồ Lamport/Vector và cây quyết định nhân quả [1], [3], [4].*
+![Hình 3.1: Luồng cập nhật đồng hồ Lamport/Vector và cây quyết định nhân quả.](figures/fig0_theory.png)
+*Hình 3.1: Luồng cập nhật đồng hồ Lamport/Vector và cây quyết định nhân quả.*
 
 - **Lý thuyết cập nhật Đồng hồ Lamport (25%): **Bộ đếm vô hướng LC tăng 1 ở sự kiện cục bộ/gửi và gán LC[j] := max(LC[j], t_msg) + 1 khi nhận tin, bảo đảm chiều thuận a → b ⇒ LC(a) < LC(b) nhưng không phân biệt được sự kiện song song [1], [3].
 - **Lý thuyết gộp Đồng hồ Vector (35%): **Mảng nguyên 3 chiều VC (ứng với P0, P1, P2) thực hiện gộp cực đại từng thành phần VC[k] := max(VC[k], Vm[k]) rồi tăng VC[j] += 1 khi nhận tin, đạt đẳng cấu nhân quả hai chiều a → b ⇔ VC(a) < VC(b) [1], [4].
@@ -43,8 +43,8 @@ Bảng dưới đây đối chiếu trực tiếp các công thức lý thuyết
 
 Trong dự án độc lập Lab 03, simulator.py triển khai LogicalClockWorker kế thừa threading.Thread với cặp hàng đợi queue.Queue an toàn luồng; main.py nạp kịch bản từ sample_events.json để chạy Phần A (kịch bản kiểm chuẩn) và Phần B (mô phỏng 3 luồng song song). Hình 3.2 minh họa biểu đồ không–thời gian của chuỗi sự kiện kiểm chuẩn:
 
-![Hình 3.2: Biểu đồ không–thời gian Lab 03 và điểm phát hiện xung đột [0,0,1] || [2,2,0] [2].](figures/fig1_arch.png)
-*Hình 3.2: Biểu đồ không–thời gian Lab 03 và điểm phát hiện xung đột [0,0,1] || [2,2,0] [2].*
+![Hình 3.2: Biểu đồ không–thời gian Lab 03 và điểm phát hiện xung đột [0,0,1] || [2,2,0].](figures/fig1_arch.png)
+*Hình 3.2: Biểu đồ không–thời gian Lab 03 và điểm phát hiện xung đột [0,0,1] || [2,2,0].*
 
 ## 5. Kết quả thực nghiệm, Số liệu & Biểu đồ đánh giá
 
@@ -91,6 +91,6 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 6 (Sec. 6.2 Logical Clocks, pp. 244–252).
-[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 03: Time, Physical Clocks, and Clock Synchronization (Lect03_time_and_synchronization.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
+[2] Bài giảng của Thầy Lê Hà Thanh (2026). Môn học phần INT1405 – Hệ thống Phân tán, Lecture 03: Time, Physical Clocks, and Clock Synchronization (Lect03_time_and_synchronization.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Lamport, L. (1978). Time, Clocks, and the Ordering of Events. CACM, 21(7), 558–565.
 [4] Mattern, F. (1989). Virtual Time and Global States. Parallel and Distributed Algorithms, 215–226.
