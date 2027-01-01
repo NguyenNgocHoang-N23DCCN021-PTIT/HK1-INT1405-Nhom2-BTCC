@@ -12,7 +12,7 @@
 ## (B)
 
 - **Thông tin mô tả bài tập**:
-  Kho lưu trữ này tổng hợp đầy đủ **6 bài tập tính điểm chuyên cần (Group 1 — Attendance Labs)** thuộc các chương **01, 02, 03, 06, 07 và 12** của học phần **INT1405 Hệ thống Phân tán**. Mỗi chương nằm trong một thư mục độc lập gồm mã nguồn Python 3 chạy trên giao diện Terminal, dữ liệu mẫu, kiểm thử tự động `unittest`, báo cáo Word/Markdown và ảnh chụp màn hình chạy thực tế:
+  Kho lưu trữ này tổng hợp đầy đủ 6 bài tập tính điểm chuyên cần thuộc các chương **01, 02, 03, 06, 07 và 12** của học phần **INT1405 Hệ thống Phân tán**. Mỗi chương nằm trong một thư mục độc lập gồm mã nguồn Python 3 chạy trên giao diện Terminal, dữ liệu mẫu, kiểm thử tự động `unittest`, báo cáo Word/Markdown và ảnh chụp màn hình chạy thực tế:
 
   - **Chương 01 (Lecture 01 — Client-Server Form-Validation Split Layout)** — Thư mục: [`lab01_latency_hiding/`](lab01_latency_hiding/) | Báo cáo: [`REPORT_Lab01.docx`](lab01_latency_hiding/REPORT_Lab01.docx), [`REPORT.md`](lab01_latency_hiding/REPORT.md)
     - *Mô tả bài tập*: Thiết kế kiến trúc phân tách Client–Server đẩy kiểm tra hợp lệ biểu mẫu xuống phía Client nhằm ẩn độ trễ WAN (giảm số vòng truyền đồng bộ RTT), định nghĩa rõ ranh giới giao diện Client–Server và bảo đảm kiểm tra lại có thẩm quyền tại Server để chống giả mạo / trường hợp biên. Sản phẩm gồm: mã nguồn mô phỏng TCP Client–Server, dữ liệu mẫu (`sample_forms.json`), sơ đồ kiến trúc, lập luận ẩn độ trễ, báo cáo (`REPORT_Lab01.docx`, `REPORT.md`) và ảnh minh chứng.
