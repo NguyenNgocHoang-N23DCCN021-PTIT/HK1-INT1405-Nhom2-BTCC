@@ -25,10 +25,10 @@ import re
 def validate_registration(data):
     """Locally validate registration form fields before WAN transmission."""
     errors = []
-    username = str(data.get("username", "")).strip()
-    email = str(data.get("email", "")).strip()
-    password = str(data.get("password", ""))
-    phone = str(data.get("phone", "")).strip()
+    username = ("" if data.get("username") is None else str(data.get("username"))).strip()
+    email = ("" if data.get("email") is None else str(data.get("email"))).strip()
+    password = "" if data.get("password") is None else str(data.get("password"))
+    phone = ("" if data.get("phone") is None else str(data.get("phone"))).strip()
     age_raw = data.get("age", "")
 
     if not re.match(r"^[A-Za-z0-9_]{4,20}$", username):
@@ -53,10 +53,10 @@ def validate_registration(data):
 def server_validate(data: Dict[str, Any]) -> Tuple[bool, List[str]]:
     """Authoritative server-side validation (always enforced on server)."""
     errors: List[str] = []
-    username = str(data.get("username", "")).strip()
-    email = str(data.get("email", "")).strip()
-    password = str(data.get("password", ""))
-    phone = str(data.get("phone", "")).strip()
+    username = ("" if data.get("username") is None else str(data.get("username"))).strip()
+    email = ("" if data.get("email") is None else str(data.get("email"))).strip()
+    password = "" if data.get("password") is None else str(data.get("password"))
+    phone = ("" if data.get("phone") is None else str(data.get("phone"))).strip()
     age_raw = data.get("age", "")
 
     if not re.match(r"^[A-Za-z0-9_]{4,20}$", username):

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from typing import Any, Dict, List, Optional, Tuple
 
 
@@ -119,23 +120,26 @@ class DNSNameSystem:
         return None, trace
 
     def resolve_recursive(self, hostname: str) -> Tuple[Optional[str], List[str]]:
-        """Local Recursive Resolver caches answers and delegates recursively down the tree."""
+        """Local Recursive Resolver caches answers with TTL expiration and delegates recursively."""
         qn = _norm(hostname)
         trace: List[str] = [f"[RECURSIVE] Client -> LocalResolver for '{qn}':"]
-        if qn in self.recursive_cache:
-            cached = self.recursive_cache[qn]
-            trace.append(f"  [CACHE HIT] LocalResolver returns cached A {qn} = {cached['ip']} (0 upstream hops!)")
+        cached = self.recursive_cache.get(qn)
+        if cached and time.time() < cached["expires_at"]:
+            trace.append(
+                f"  [CACHE HIT] LocalResolver returns cached A {qn} = {cached['ip']} "
+                f"(TTL={cached['ttl']}s, 0 upstream hops!)"
+            )
             return cached["ip"], trace
 
-        ip, sub_trace = self._recurse_zone(".", qn, trace, depth=1)
+        ip, ttl = self._recurse_zone(".", qn, trace, depth=1)
         if ip:
-            self.recursive_cache[qn] = {"ip": ip}
-            trace.append(f"  [CACHE STORE] LocalResolver cached '{qn}' -> {ip} and replied to Client.")
+            self.recursive_cache[qn] = {"ip": ip, "ttl": ttl, "expires_at": time.time() + ttl}
+            trace.append(f"  [CACHE STORE] LocalResolver cached '{qn}' -> {ip} (TTL={ttl}s) and replied to Client.")
         return ip, trace
 
     def _recurse_zone(
         self, zone: str, target: str, trace: List[str], depth: int
-    ) -> Tuple[Optional[str], List[str]]:
+    ) -> Tuple[Optional[str], int]:
         srv = self.servers[zone]
         res = srv.query(target, "A")
         indent = "  " * depth
@@ -150,7 +154,8 @@ class DNSNameSystem:
             return self._recurse_zone(next_zone, alias_to, trace, depth + 1)
         if res["status"] == "ANSWER":
             ip = res["record"]["value"]
-            trace.append(f"{indent}<- {srv.server_name} ANSWER A {target} = {ip} (TTL={res['record']['ttl']}s)")
-            return ip, trace
+            ttl = int(res["record"].get("ttl", 300))
+            trace.append(f"{indent}<- {srv.server_name} ANSWER A {target} = {ip} (TTL={ttl}s)")
+            return ip, ttl
         trace.append(f"{indent}<- {srv.server_name} NXDOMAIN")
-        return None, trace
+        return None, 0

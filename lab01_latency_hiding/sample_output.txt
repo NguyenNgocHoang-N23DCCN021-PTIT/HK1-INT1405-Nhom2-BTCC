@@ -6,39 +6,39 @@ $ python main.py --demo
 
 [1] Centralized Baseline (Server-Side Validation Only)
 ------------------------------------------------------------------------------
-  #01 [FAIL]  104.47 ms | NetCalls: 1 | username must be 4-20 alphanumeric/underscore chars; invalid email format
-  #02 [FAIL]  101.47 ms | NetCalls: 1 | invalid email format
-  #03 [FAIL]  120.46 ms | NetCalls: 1 | password must be >=8 chars with >=1 uppercase and >=1 digit
-  #04 [FAIL]  102.25 ms | NetCalls: 1 | phone must be 9-15 digits (optional leading +)
-  #05 [FAIL]  101.32 ms | NetCalls: 1 | age must be an integer
-  #06 [OK  ]  101.49 ms | NetCalls: 1 | User 'alice_01' registered successfully.
-  #07 [FAIL]  111.55 ms | NetCalls: 1 | username must be 4-20 alphanumeric/underscore chars
-  #08 [OK  ]  103.48 ms | NetCalls: 1 | User 'bob_ds2026' registered successfully.
-  #09 [FAIL]  112.90 ms | NetCalls: 1 | password must be >=8 chars with >=1 uppercase and >=1 digit
-  #10 [OK  ]  103.52 ms | NetCalls: 1 | User 'charlie_99' registered successfully.
+  #01 [FAIL]  106.08 ms | NetCalls: 1 | username must be 4-20 alphanumeric/underscore chars; invalid email format
+  #02 [FAIL]  115.55 ms | NetCalls: 1 | invalid email format
+  #03 [FAIL]  102.79 ms | NetCalls: 1 | password must be >=8 chars with >=1 uppercase and >=1 digit
+  #04 [FAIL]  115.95 ms | NetCalls: 1 | phone must be 9-15 digits (optional leading +)
+  #05 [FAIL]  126.46 ms | NetCalls: 1 | age must be an integer
+  #06 [OK  ]  116.33 ms | NetCalls: 1 | User 'alice_01' registered successfully.
+  #07 [FAIL]  116.14 ms | NetCalls: 1 | username must be 4-20 alphanumeric/underscore chars
+  #08 [OK  ]  116.41 ms | NetCalls: 1 | User 'bob_ds2026' registered successfully.
+  #09 [FAIL]  103.19 ms | NetCalls: 1 | password must be >=8 chars with >=1 uppercase and >=1 digit
+  #10 [OK  ]  116.36 ms | NetCalls: 1 | User 'charlie_99' registered successfully.
 
 [2] Client-Server Split Architecture (Client Pre-Check + SHA-256 Interface)
 ------------------------------------------------------------------------------
-  [INTERFACE] GET_VALIDATOR downloaded & SHA-256 verified in 114.10 ms
-  #01 [LOCAL_ERR]    0.06 ms | NetCalls: 0 | username must be 4-20 alphanumeric/underscore chars; invalid email format
-  #02 [LOCAL_ERR]    0.04 ms | NetCalls: 0 | invalid email format
-  #03 [LOCAL_ERR]    0.03 ms | NetCalls: 0 | password must be >=8 chars with >=1 uppercase and >=1 digit
-  #04 [LOCAL_ERR]    0.03 ms | NetCalls: 0 | phone must be 9-15 digits (optional leading +)
-  #05 [LOCAL_ERR]    0.05 ms | NetCalls: 0 | age must be an integer
-  #06 [OK       ]  102.83 ms | NetCalls: 1 | User 'alice_01' registered successfully.
-  #07 [LOCAL_ERR]    0.03 ms | NetCalls: 0 | username must be 4-20 alphanumeric/underscore chars
-  #08 [OK       ]  101.80 ms | NetCalls: 1 | User 'bob_ds2026' registered successfully.
-  #09 [LOCAL_ERR]    0.05 ms | NetCalls: 0 | password must be >=8 chars with >=1 uppercase and >=1 digit
-  #10 [OK       ]  122.36 ms | NetCalls: 1 | User 'charlie_99' registered successfully.
+  [INTERFACE] GET_VALIDATOR downloaded & SHA-256 verified in 103.31 ms
+  #01 [LOCAL_ERR]    0.01 ms | NetCalls: 0 | username must be 4-20 alphanumeric/underscore chars; invalid email format
+  #02 [LOCAL_ERR]    0.01 ms | NetCalls: 0 | invalid email format
+  #03 [LOCAL_ERR]    0.01 ms | NetCalls: 0 | password must be >=8 chars with >=1 uppercase and >=1 digit
+  #04 [LOCAL_ERR]    0.01 ms | NetCalls: 0 | phone must be 9-15 digits (optional leading +)
+  #05 [LOCAL_ERR]    0.01 ms | NetCalls: 0 | age must be an integer
+  #06 [OK       ]  111.21 ms | NetCalls: 1 | User 'alice_01' registered successfully.
+  #07 [LOCAL_ERR]    0.06 ms | NetCalls: 0 | username must be 4-20 alphanumeric/underscore chars
+  #08 [OK       ]  102.72 ms | NetCalls: 1 | User 'bob_ds2026' registered successfully.
+  #09 [LOCAL_ERR]    0.01 ms | NetCalls: 0 | password must be >=8 chars with >=1 uppercase and >=1 digit
+  #10 [OK       ]  101.66 ms | NetCalls: 1 | User 'charlie_99' registered successfully.
 
 [3] Latency-Hiding Rationale & Interface Split Summary (Rubric 40% + 35%)
 ==============================================================================
   Metric                         | Server-Side     | Split (Client+Srv)  | Delta
 ------------------------------------------------------------------------------
-  Total End-to-End Time (ms)     |         1062.91 |              441.38 | -621.53 ms (58.5%)
+  Total End-to-End Time (ms)     |         1135.25 |              419.01 | -716.24 ms (63.1%)
   Total Synchronous WAN RTTs     |              10 |                   4 | -6 RTTs
   Faulty Input Feedback (ms)     |          100.00 |              < 0.50 | ~500x faster UX
-  Overall Speedup Factor         |           1.00x |               2.41x |
+  Overall Speedup Factor         |           1.00x |               2.71x |
 ==============================================================================
   Boundary Summary: Client filters stateless syntax locally (0 RTT);
   Server enforces authoritative stateful checks (uniqueness + full re-validation).
@@ -57,6 +57,6 @@ test_server_side_rejects_invalid_with_wan_penalty (test_lab01.TestLab01LatencyHi
 test_valid_submission_succeeds_and_registers_user (test_lab01.TestLab01LatencyHiding.test_valid_submission_succeeds_and_registers_user) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.738s
+Ran 4 tests in 0.813s
 
 OK

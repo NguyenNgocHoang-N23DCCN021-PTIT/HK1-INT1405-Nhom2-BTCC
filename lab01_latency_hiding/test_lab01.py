@@ -59,9 +59,11 @@ class TestLab01LatencyHiding(unittest.TestCase):
         self.assertEqual(dup["status"], "ERROR")
         self.assertIn("already taken", dup["errors"][0])
 
-        # 3. Upper age boundary edge case (121 rejected, 120 allowed)
+        # 3. Upper age boundary edge case (121 rejected, 120 allowed) & None-value tampering
         over = dict(valid, username="upper_121", age=121)
         self.assertEqual(self.client.submit_server_side(over)["status"], "ERROR")
+        none_payload = {"username": None, "email": None, "password": None, "phone": None, "age": None}
+        self.assertEqual(self.client.submit_server_side(none_payload)["status"], "ERROR")
 
 
 if __name__ == "__main__":

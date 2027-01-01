@@ -30,9 +30,9 @@ $ python main.py --demo
       -> ns1.ptithcm.edu.vn delegates 'www.cs.ptithcm.edu.vn.' recursively to ns1.cs.ptithcm.edu.vn (cs.ptithcm.edu.vn.)
         -> ns1.cs.ptithcm.edu.vn CNAME 'www.cs.ptithcm.edu.vn.' -> 'web01.cs.ptithcm.edu.vn.' (resolving canonical target)
           <- ns1.cs.ptithcm.edu.vn ANSWER A web01.cs.ptithcm.edu.vn. = 10.14.5.21 (TTL=600s)
-  [CACHE STORE] LocalResolver cached 'www.cs.ptithcm.edu.vn.' -> 10.14.5.21 and replied to Client.
+  [CACHE STORE] LocalResolver cached 'www.cs.ptithcm.edu.vn.' -> 10.14.5.21 (TTL=600s) and replied to Client.
 [RECURSIVE] Client -> LocalResolver for 'www.cs.ptithcm.edu.vn.':
-  [CACHE HIT] LocalResolver returns cached A www.cs.ptithcm.edu.vn. = 10.14.5.21 (0 upstream hops!)
+  [CACHE HIT] LocalResolver returns cached A www.cs.ptithcm.edu.vn. = 10.14.5.21 (TTL=600s, 0 upstream hops!)
   => Recursive Final IP: 10.14.5.21 (2nd query Cache HIT: 10.14.5.21)
   => Direct A Record Check (api.cs.ptithcm.edu.vn): 10.14.5.22
 
@@ -49,6 +49,6 @@ test_dns_recursive_resolution_and_cache_hit (test_lab02.TestLab02CommunicationAn
 test_rpc_stub_big_endian_marshaling_end_to_end (test_lab02.TestLab02CommunicationAndNaming.test_rpc_stub_big_endian_marshaling_end_to_end) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.029s
+Ran 4 tests in 0.007s
 
 OK

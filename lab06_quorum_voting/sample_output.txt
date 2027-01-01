@@ -30,6 +30,12 @@ $ python main.py --demo
 ------------------------------------------------------------------------------
   [INVALID (2,2)] Write 'NEW_VALUE_V1' to [R1,R2] | Read [R4,R5] -> val=None (Ver 0) -> STALE DATA!
 
+[SUMMARY] Gifford Quorum Trade-offs (N = 5)
+------------------------------------------------------------------------------
+  • Read-Heavy (1,5): Fastest 1-node read (tolerates 4 read crashes), 0 write crash tolerance.
+  • Balanced   (3,3): Optimal symmetry — tolerates 2 crashes for both reads and writes.
+  • Write-Heavy(4,3): Minimal NW=3 (tolerates 2 write crashes), requires 4 nodes per read.
+
 $ python -m unittest discover -v
 test_crash_tolerance_boundaries (test_lab06.TestLab06QuorumVoting.test_crash_tolerance_boundaries) ... ok
 test_gifford_inequality_validation (test_lab06.TestLab06QuorumVoting.test_gifford_inequality_validation) ... ok

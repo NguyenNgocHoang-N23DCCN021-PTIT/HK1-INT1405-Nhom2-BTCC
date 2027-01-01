@@ -41,7 +41,7 @@ class RegistrationClient:
         return json.loads(buf.decode("utf-8")), elapsed_ms
 
     def fetch_client_validator(self) -> Tuple[bool, float]:
-        """Task 2: Ship validation code from server to client and load in restricted namespace."""
+        """Client-Server Split: Download validation code (SHA-256 verified) into restricted sandbox."""
         resp, elapsed_ms = self._rpc({"action": "GET_VALIDATOR"})
         self.validator_download_ms = elapsed_ms
         if resp.get("status") != "OK":
@@ -68,7 +68,7 @@ class RegistrationClient:
         return True, elapsed_ms
 
     def submit_server_side(self, form_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Task 1: Traditional mode - transmit directly to server without local validation."""
+        """Centralized Baseline: transmit directly to server without local validation."""
         resp, elapsed_ms = self._rpc({"action": "REGISTER", "data": form_data})
         return {
             "mode": "SERVER_SIDE",
@@ -81,7 +81,7 @@ class RegistrationClient:
         }
 
     def submit_local_validated(self, form_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Task 2: Latency Hiding mode - validate locally first using shipped code."""
+        """Client-Server Split: validate syntax locally first using SHA-256 verified code."""
         if self._local_validator is None:
             self.fetch_client_validator()
 
