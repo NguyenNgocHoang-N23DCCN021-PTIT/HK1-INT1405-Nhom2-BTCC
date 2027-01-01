@@ -44,4 +44,6 @@
 
 - **Ảnh chụp minh chứng màn hình của chương trình bài tập sinh viên đã chạy**:
 
+  > *Ghi chú*: Để xem đầy đủ toàn bộ nhật ký đầu ra Terminal từ đầu đến cuối (bao gồm toàn bộ kết quả chạy python main.py --demo và python -m unittest discover -v), kính mời Thầy mở tệp [sample_output.txt](sample_output.txt).
+
 ![Ảnh chụp màn hình chạy chương trình Chương 7](screenshots/run_output.png)
