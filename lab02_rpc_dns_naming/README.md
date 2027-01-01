@@ -6,17 +6,21 @@
   - **Thuộc chương**: Chương 02 (Lecture 02 — Communication & Naming Lab: RPC / DNS)
   - **Mô tả bài tập như đã giao**: Cấu hình cặp RPC Client–Server Stub đóng gói nhị phân Big-Endian và hệ thống vùng DNS phân cấp gồm các bản ghi tài nguyên `A`, `NS`, `CNAME`; kiểm chứng luồng gọi RPC đầu–cuối và phân giải DNS Lặp (Iterative) so với Đệ quy có bộ đệm (Recursive + Cache HIT). Sản phẩm gồm: mã nguồn `rpc_stub.py`, `dns_resolver.py`, cấu hình `dns_zones.json`, dữ liệu mẫu, nhật ký truy vấn và báo cáo (`REPORT_Lab02.docx`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
-    - `dns_resolver.py`
-    - `main.py`
-    - `rpc_stub.py`
-    - `test_lab02.py`
-    - `dns_zones.json`
-    - `sample_rpc_dns_queries.json`
-    - `REPORT_Lab02.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
-    - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
-    - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
+    - [rpc_stub.py](rpc_stub.py) — RPC Client Stub & Server Stub tuần tự hóa nhị phân Big-Endian qua TCP
+    - [dns_resolver.py](dns_resolver.py) — Bộ phân giải DNS hỗ trợ Lặp (Iterative) và Đệ quy có Cache (Recursive)
+    - [dns_zones.json](dns_zones.json) — Cấu hình 4 vùng DNS phân cấp với đầy đủ bản ghi A, NS, CNAME
+    - [sample_rpc_dns_queries.json](sample_rpc_dns_queries.json) — Dữ liệu mẫu các lời gọi RPC và tên miền truy vấn DNS
+    - [main.py](main.py) — Chương trình chính chạy demo RPC Stub + DNS và menu tương tác
+    - [test_lab02.py](test_lab02.py) — Bộ 4 kiểm thử tự động unittest
+    - [REPORT.md](REPORT.md) — Báo cáo chi tiết lý thuyết, kiến trúc & thực nghiệm (xem trực tiếp trên GitHub)
+    - [REPORT_Lab02.docx](REPORT_Lab02.docx) — Bản báo cáo Word chuẩn in ấn
+    - [igures/](figures/) — 3 sơ đồ minh họa: [Hình 2.1](figures/fig0_theory.png) (lý thuyết), [Hình 2.2](figures/fig1_arch.png) (kiến trúc), [Hình 2.3](figures/fig2_metrics.png) (đánh giá)
+    - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
+    - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 
   **Bảng tiêu chí chấm điểm**:
+
+  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 2.1, Hình 2.2, Hình 2.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản Word [REPORT_Lab02.docx](REPORT_Lab02.docx). Xem nhanh từng sơ đồ: [Hình 2.1](figures/fig0_theory.png) · [Hình 2.2](figures/fig1_arch.png) · [Hình 2.3](figures/fig2_metrics.png).
 
 | Mốc % & Tiêu chí chấm điểm | Cơ sở lý thuyết | Bằng chứng thực nghiệm |
 |---|---|---|

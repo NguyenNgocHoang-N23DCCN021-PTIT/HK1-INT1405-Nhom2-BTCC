@@ -6,15 +6,19 @@
   - **Thuộc chương**: Chương 03 (Lecture 03 — Logical Clock Simulator)
   - **Mô tả bài tập như đã giao**: Xây dựng bộ mô phỏng gồm 3 tiến trình luồng song song (`P0`, `P1`, `P2`) giao tiếp qua hàng đợi an toàn luồng (`queue.Queue`), cài đặt đồng thời đồng hồ Lamport và đồng hồ Vector kích thước 3, tự động phát hiện và ghi nhật ký xung đột đồng thời bằng toán tử song song (`||`). Sản phẩm gồm: mã nguồn đa luồng, dữ liệu mẫu (`sample_events.json`), nhật ký sự kiện & xung đột và báo cáo (`REPORT_Lab03.docx`, `REPORT.md`).
   - **Tệp trong thư mục bài tập**:
-    - `main.py`
-    - `simulator.py`
-    - `test_lab03.py`
-    - `sample_events.json`
-    - `REPORT_Lab03.docx` và `REPORT.md` (Báo cáo thực hành chi tiết)
-    - `sample_output.txt` (Nhật ký chạy thực tế & kết quả kiểm thử)
-    - `screenshots/run_output.png` (Ảnh chụp màn hình thực thi)
+    - [simulator.py](simulator.py) — 3 luồng tiến trình P0, P1, P2 giao tiếp qua queue.Queue với Lamport & Vector Clocks
+    - [main.py](main.py) — Chương trình chính chạy chuỗi chuẩn, mô phỏng đa luồng và phát hiện xung đột ||
+    - [sample_events.json](sample_events.json) — Dữ liệu mẫu kịch bản sự kiện và vector kiểm chứng đẳng cấu nhân quả
+    - [test_lab03.py](test_lab03.py) — Bộ 3 kiểm thử tự động unittest
+    - [REPORT.md](REPORT.md) — Báo cáo chi tiết lý thuyết, kiến trúc & thực nghiệm (xem trực tiếp trên GitHub)
+    - [REPORT_Lab03.docx](REPORT_Lab03.docx) — Bản báo cáo Word chuẩn in ấn
+    - [igures/](figures/) — 3 sơ đồ minh họa: [Hình 3.1](figures/fig0_theory.png) (lý thuyết), [Hình 3.2](figures/fig1_arch.png) (kiến trúc), [Hình 3.3](figures/fig2_metrics.png) (đánh giá)
+    - [sample_output.txt](sample_output.txt) — Nhật ký chạy thực tế đầy đủ và kết quả kiểm thử tự động
+    - [screenshots/run_output.png](screenshots/run_output.png) — Ảnh chụp màn hình cửa sổ Windows PowerShell khi chạy
 
   **Bảng tiêu chí chấm điểm**:
+
+  > **Ghi chú tham chiếu**: Toàn bộ các Mục, trích dẫn [1], [2], ... và các sơ đồ Hình 3.1, Hình 3.2, Hình 3.3 trong bảng dưới đây được trình bày chi tiết trong báo cáo [REPORT.md](REPORT.md) (xem trực tiếp trên GitHub) và bản Word [REPORT_Lab03.docx](REPORT_Lab03.docx). Xem nhanh từng sơ đồ: [Hình 3.1](figures/fig0_theory.png) · [Hình 3.2](figures/fig1_arch.png) · [Hình 3.3](figures/fig2_metrics.png).
 
 | Mốc % & Tiêu chí chấm điểm | Cơ sở lý thuyết | Bằng chứng thực nghiệm |
 |---|---|---|
