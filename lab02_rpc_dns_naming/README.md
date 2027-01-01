@@ -1,5 +1,14 @@
 # Lab 02: Communication & Naming Lab — RPC Stub & Hệ thống Vùng DNS
 
+## (A)
+
+- **Thông tin trường**: Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố Hồ Chí Minh.
+- **Thông tin môn học phần**: INT1405 Hệ thống Phân tán
+- **Thông tin sinh viên**:
+  - **Mã SV**: `N23DCCN021`
+  - **Họ tên**: `Nguyễn Ngọc Hoàng`
+  - **Email của trường cung cấp**: `n23dccn021@student.ptithcm.edu.vn`
+
 ## (B)
 
 - **Thông tin mô tả bài tập**:
