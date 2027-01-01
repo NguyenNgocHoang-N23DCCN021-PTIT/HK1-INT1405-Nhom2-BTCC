@@ -1,7 +1,7 @@
 # Lab 06: Quorum-Based Key-Value Store — Quy Tắc Biểu Quyết Gifford
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 06 — Group 1 Attendance Lab (distributed_systems_lab_assignments.xlsx)`
+- **Bài giảng tham chiếu**: `Lecture 06: Consistency and Replication (Lect06_consistency_and_replication.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản Word chuẩn in ấn**: `REPORT_Lab06.docx`
@@ -13,7 +13,7 @@
 2. Kiểm thử đầy đủ các cấu hình Read-Heavy (1,5), Balanced (3,3), Write-Heavy (4,3), chịu lỗi nút sập và cấu hình lỗi (2,2), (4,2) từ sample_configs.json (35%) [2], [3].
 3. Xuất nhật ký thực nghiệm rõ ràng và phân tích sự đánh đổi giữa độ trễ, tính sẵn sàng và khả năng chịu lỗi của từng cấu hình Quorum (20%) [1], [2].
 
-## 2. Cơ sở lý thuyết & Hình minh họa
+## 2. Cơ sở lý thuyết
 
 Để minh họa trực quan nguyên lý Dirichlet bảo toàn nhất quán của giao thức biểu quyết Gifford, Hình 6.1 biểu diễn vùng giao thoa bắt buộc giữa tập ghi–đọc (W ∩ R) và giữa hai tập ghi (W₁ ∩ W₂) [1], [3]:
 
@@ -26,7 +26,7 @@
 
 ## 3. Phân tích Đánh đổi Hiệu năng, Chịu lỗi & Biểu quyết Trọng số
 
-Đáp ứng đồng thời ba tiêu chí 45%, 35% và 20% trong bảng chấm điểm Lecture 06 [2], bảng dưới đây tổng hợp toàn bộ 7 cấu hình kiểm chứng trong sample_configs.json và Weighted Voting:
+Bám sát nội dung biểu quyết Gifford Quorum và phân tích đánh đổi trong bài giảng Chương 06 [2], bảng dưới đây tổng hợp toàn bộ 7 cấu hình kiểm chứng trong sample_configs.json và Weighted Voting:
 
 | Hồ sơ cấu hình | Kiểm tra 2 bất đẳng thức | Đánh đổi độ trễ & khả năng chịu lỗi |
 | --- | --- | --- |
@@ -75,11 +75,11 @@ Nhật ký chạy thực tế trích từ sample_output.txt xác nhận 4 bướ
 [UNITTEST] test_lab06.py: Ran 4 tests in 0.000s -> OK
 ```
 
-## 6. Bảng đối chiếu Lý thuyết & Thực nghiệm theo từng mốc % Rubric
+## 6. Bảng đối chiếu các tiêu chí của bài tập
 
-Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm cho từng mốc % trong Full Grading Rubric chính thức của Lecture 06 [2]:
+Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 06 [2]:
 
-| Mốc % & Tiêu chí Rubric | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
 |---|---|---|---|
 | 45% — Gifford Quorum Inequality Validation | Hai bất đẳng thức NR+NW>N, NW>N/2 & Weighted Voting (Mục 2, Hình 6.1) [1], [3] | Kiểm chuẩn 6 hồ sơ sample_configs.json + Weighted [2,2,1,1,1]; chặn (2,2), (4,2) | Đạt |
 | 35% — Read/Write Configuration Tests | Cận chịu lỗi đọc N−NR, ghi N−NW và phân tích Read/Write-Heavy (Mục 2–3) [1] | Thực nghiệm Read-Heavy, Balanced, Write-Heavy, sập 1–3 nút & chứng minh đọc cũ (2,2) | Đạt |
@@ -87,5 +87,5 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 7 (Sec. 7.5.3 Quorum-Based Protocols, pp. 311–313).
-[2] Bảng phân công & tiêu chí chấm điểm chính thức: distributed_systems_lab_assignments.xlsx (Group 1 — Lecture 06 Full Grading Rubric).
+[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 06: Consistency and Replication (Lect06_consistency_and_replication.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Gifford, D. K. (1979). Weighted Voting for Replicated Data. Proc. ACM SOSP '79, 150–162.

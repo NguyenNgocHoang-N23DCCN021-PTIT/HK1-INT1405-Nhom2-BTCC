@@ -1,7 +1,7 @@
 # Lab 01: Client-Server Form-Validation Split Layout — Ẩn Độ Trễ WAN
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 01 — Group 1 Attendance Lab (distributed_systems_lab_assignments.xlsx)`
+- **Bài giảng tham chiếu**: `Lecture 01: An Overview of Distributed Systems (Lect01_Overview.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản Word chuẩn in ấn**: `REPORT_Lab01.docx`
@@ -13,7 +13,7 @@
 2. Định nghĩa ranh giới giao diện giữa kiểm tra cú pháp phía Client (tải mã kèm băm SHA-256) và kiểm tra có thẩm quyền phía Server (35%) [1], [2], [3].
 3. Phân tích và kiểm chứng các trường hợp biên cùng bảo mật chống giả mạo khi Client độc hại bỏ qua kiểm tra cục bộ gửi trực tiếp lên Server (25%) [1], [2].
 
-## 2. Cơ sở lý thuyết & Hình minh họa
+## 2. Cơ sở lý thuyết
 
 Để biểu diễn trực quan mối liên hệ nhân quả giữa ẩn độ trễ WAN (40%), phân tách giao diện Client–Server (35%) và thẩm định chống giả mạo phía Server (25%), Hình 1.1 mô tả lưu đồ quyết định đầy đủ từ lúc người dùng nhập biểu mẫu đến khi dữ liệu được lưu hoặc bị từ chối [1], [2]:
 
@@ -26,7 +26,7 @@
 
 ## 3. Đặc tả Phân tách Giao diện Client–Server & Kiểm chứng Chống Giả mạo
 
-Đáp ứng trực tiếp hai tiêu chí 35% và 25% trong bảng chấm điểm chính thức [2], bảng dưới đây đặc tả ranh giới giao diện giữa Client và Server cùng kết quả kiểm thử 4 ca giả mạo/biên nạp từ tệp dữ liệu mẫu sample_forms.json:
+Bám sát yêu cầu thiết kế về phân tách giao diện (35%) và bảo mật chống giả mạo (25%) trong bài giảng Chương 01 [2], bảng dưới đây đặc tả ranh giới giao diện Client–Server cùng kết quả kiểm thử 4 ca giả mạo/biên nạp từ tệp sample_forms.json:
 
 | Tầng / Ca kiểm thử | Giao diện & Cơ chế thực thi | Kết quả xác minh thực nghiệm |
 | --- | --- | --- |
@@ -74,11 +74,11 @@ Nhật ký Terminal trích nguyên bản từ sample_output.txt xác nhận kế
 [UNITTEST] test_lab01.py: Ran 4 tests in 0.723s -> OK
 ```
 
-## 6. Bảng đối chiếu Lý thuyết & Thực nghiệm theo từng mốc % Rubric
+## 6. Bảng đối chiếu các tiêu chí của bài tập
 
-Bảng dưới đây đối chiếu 1–1 cả phần cơ sở lý thuyết lẫn báo cáo thực nghiệm cho từng mốc % trong Full Grading Rubric chính thức của Lecture 01 [2]:
+Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết lẫn báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 01 [2]:
 
-| Mốc % & Tiêu chí Rubric | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
 |---|---|---|---|
 | 40% — Architecture & Latency-Hiding Rationale | Cơ sở vật lý độ trễ WAN và nguyên lý đẩy kiểm tra xuống Client giảm vòng RTT (Mục 2, Hình 1.1) [1] | Giảm 10 → 4 RTT (−60%) và 1,104.76 → 442.68 ms (−59.9%, 2.50x) (Mục 5, Hình 1.3) | Đạt |
 | 35% — Client-Server Split & Interface Design | Ranh giới lọc cú pháp phi trạng thái (SHA-256) tại Client và lưu trữ có thẩm quyền tại Server (Mục 2–3) [1], [3] | Triển khai GET_VALIDATOR & REGISTER trong server.py, client.py; 7/7 lỗi chặn <0.02 ms (Hình 1.2) | Đạt |
@@ -86,5 +86,5 @@ Bảng dưới đây đối chiếu 1–1 cả phần cơ sở lý thuyết lẫ
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 1 (Sec. 1.2.4 Hiding Communication Latencies, Fig. 1-4, pp. 9–15) & Ch. 3 (Sec. 3.5.1, pp. 103–107).
-[2] Bảng phân công & tiêu chí chấm điểm chính thức: distributed_systems_lab_assignments.xlsx (Group 1 — Lecture 01 Full Grading Rubric).
+[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 01: An Overview of Distributed Systems – Principles, Architectures, and Paradigms (Lect01_Overview.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Fuggetta, A., Picco, G. P., & Vigna, G. (1998). Understanding Code Mobility. IEEE TSE, 24(5), 342–361.

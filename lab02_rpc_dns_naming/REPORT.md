@@ -1,7 +1,7 @@
 # Lab 02: Communication & Naming Lab — RPC Stub & Hệ thống Vùng DNS
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 02 — Group 1 Attendance Lab (distributed_systems_lab_assignments.xlsx)`
+- **Bài giảng tham chiếu**: `Lecture 02: Communication and Naming (Lect02_Distributed_Communication_and_Naming.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản Word chuẩn in ấn**: `REPORT_Lab02.docx`
@@ -13,7 +13,7 @@
 2. Kiểm chứng nhật ký thực thi cho cả lời gọi RPC đầu–cuối lẫn hai cơ chế phân giải DNS Lặp (Iterative) và Đệ quy có bộ đệm (Recursive) (40%) [1], [2].
 3. Tổng hợp ngắn gọn hành vi truyền thông và phân giải tên quan sát được từ thực nghiệm (20%) [1], [2].
 
-## 2. Cơ sở lý thuyết & Hình minh họa
+## 2. Cơ sở lý thuyết
 
 Hình 2.1 liên kết trực tiếp đường ống đóng gói khung nhị phân RPC Big-Endian (!IBI) với chuỗi ủy quyền vùng phân cấp DNS gồm các bản ghi NS, CNAME và A [1], [2]:
 
@@ -26,7 +26,7 @@ Hình 2.1 liên kết trực tiếp đường ống đóng gói khung nhị phâ
 
 ## 3. Đặc tả Khung Nhị phân RPC & Hệ thống Bản ghi Vùng DNS (dns_zones.json)
 
-Đáp ứng tiêu chí cấu hình 40% trong bảng chấm điểm [2], bảng dưới đây đặc tả cấu trúc khung dây RPC Big-Endian trong rpc_stub.py cùng 4 vùng DNS (., vn., ptithcm.edu.vn., cs.ptithcm.edu.vn.) trong dns_zones.json:
+Bám sát yêu cầu cấu hình (40%) trong bài giảng Chương 02 [2], bảng dưới đây đặc tả cấu trúc khung dây RPC Big-Endian trong rpc_stub.py cùng 4 vùng DNS (., vn., ptithcm.edu.vn., cs.ptithcm.edu.vn.) trong dns_zones.json:
 
 | Thành phần cấu hình | Định dạng khung / Bản ghi tài nguyên | Kết quả xác minh thực nghiệm |
 | --- | --- | --- |
@@ -73,11 +73,11 @@ Nhật ký thực thi trích từ sample_output.txt xác nhận đầy đủ chu
 [UNITTEST] test_lab02.py: Ran 4 tests in 0.673s -> OK
 ```
 
-## 6. Bảng đối chiếu Lý thuyết & Thực nghiệm theo từng mốc % Rubric
+## 6. Bảng đối chiếu các tiêu chí của bài tập
 
-Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm cho từng mốc % trong Full Grading Rubric chính thức của Lecture 02 [2]:
+Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 02 [2]:
 
-| Mốc % & Tiêu chí Rubric | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
 |---|---|---|---|
 | 40% — RPC Stub / DNS Zone Configuration | Lý thuyết Parameter Marshaling Big-Endian & cây vùng DNS A/NS/CNAME (Mục 2–3, Hình 2.1) [1] | rpc_stub.py (17B/37B/23B Big-Endian) & dns_zones.json 4 vùng đủ A, NS, CNAME | Đạt |
 | 40% — Resolution & Query Trace Verification | Cơ chế gọi RPC đầu–cuối và phân giải Lặp vs. Đệ quy có Cache TTL (Mục 2, Hình 2.2) [1], [2] | Log đầy đủ 3 lời gọi RPC đầu–cuối, DNS Iterative 5 bước & Recursive Cache HIT 0 bước | Đạt |
@@ -85,5 +85,5 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 4 (Sec. 4.2 RPC, pp. 115–130) & Ch. 5 (Sec. 5.3 Structured Naming / DNS, pp. 199–215).
-[2] Bảng phân công & tiêu chí chấm điểm chính thức: distributed_systems_lab_assignments.xlsx (Group 1 — Lecture 02 Full Grading Rubric).
+[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 02: Communication and Naming (Lect02_Distributed_Communication_and_Naming.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Mockapetris, P. (1987). Domain Names — Implementation and Specification (RFC 1035). IETF.

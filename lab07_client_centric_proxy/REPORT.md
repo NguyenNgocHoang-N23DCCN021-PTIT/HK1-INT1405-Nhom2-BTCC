@@ -1,7 +1,7 @@
 # Lab 07: Client-Centric Session Proxy Simulator
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 07 — Group 1 Attendance Lab (distributed_systems_lab_assignments.xlsx)`
+- **Bài giảng tham chiếu**: `Lecture 07: Consistency Models in Distributed Systems (Lect07_consistency_models.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản Word chuẩn in ấn**: `REPORT_Lab07.docx`
@@ -13,7 +13,7 @@
 2. Cưỡng chế nghiêm ngặt Monotonic Reads và Read-Your-Writes khi Client di chuyển giữa các bản sao (30%) [1], [2], [3].
 3. Tạm dừng lệnh đọc tại bản sao tụt hậu, kéo Write Set còn thiếu về đồng bộ bù và trình bày báo cáo thiết kế rõ ràng (20% + 10%) [1], [2].
 
-## 2. Cơ sở lý thuyết & Hình minh họa
+## 2. Cơ sở lý thuyết
 
 Hình 7.1 trình bày biểu đồ dòng thời gian khi Client di chuyển giữa các bản sao S1, S2, S3, cho thấy cách Session Proxy tạm dừng lệnh đọc tại bản sao cũ và kéo Write Set bổ sung để bảo toàn Read-Your-Writes và Monotonic Reads [1], [3]:
 
@@ -72,11 +72,11 @@ Nhật ký chạy thực tế trích từ sample_output.txt chứng minh Proxy n
 [UNITTEST] test_lab07.py: Ran 2 tests in 0.043s -> OK
 ```
 
-## 6. Bảng đối chiếu Lý thuyết & Thực nghiệm theo từng mốc % Rubric
+## 6. Bảng đối chiếu các tiêu chí của bài tập
 
-Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm cho từng mốc % trong Full Grading Rubric chính thức của Lecture 07 [2]:
+Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 07 [2]:
 
-| Mốc % & Tiêu chí Rubric | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
 |---|---|---|---|
 | 40% — Session Vector Tracking & Validation | Cặp vector V_read/V_write & phép so sánh thành phần C(S_k) ≥ V_req (Mục 2–3) [1], [3] | Hàm vec_gte() trong proxy_sim.py theo dõi chính xác (1,0,0), (1,1,0) & kiểm chuẩn (4,2) | Đạt |
 | 30% — Monotonic Reads & RYW Enforcement | Định nghĩa 4 đảm bảo hướng Client (Mục 2, Hình 7.1) [1], [3] | Cưỡng chế thành công RYW khi chuyển S1→S2 ('Alice') & Monotonic Reads S2→S3 ('Alice_v2') | Đạt |
@@ -85,6 +85,6 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 7 (Sec. 7.3 Client-Centric Consistency Models, pp. 289–295, 315–317).
-[2] Bảng phân công & tiêu chí chấm điểm chính thức: distributed_systems_lab_assignments.xlsx (Group 1 — Lecture 07 Full Grading Rubric).
+[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 07: Consistency Models in Distributed Systems (Lect07_consistency_models.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Terry, D. B., et al. (1994). Session Guarantees for Weakly Consistent Replicated Data. PDIS '94, 140–149.
 [4] Abadi, D. J. (2012). PACELC: Consistency Tradeoffs in Modern Distributed Databases. IEEE Computer, 45(2).

@@ -1,7 +1,7 @@
 # Lab 12: Distributed File System Simulator — NFS & HDFS
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 12 — Group 1 Attendance Lab (distributed_systems_lab_assignments.xlsx)`
+- **Bài giảng tham chiếu**: `Lecture 12: Distributed File Systems (Lect12_distributed_file_systems.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản Word chuẩn in ấn**: `REPORT_Lab12.docx`
@@ -13,7 +13,7 @@
 2. Triển khai bộ đệm Close-to-Open phía Client có hết hạn TTL theo mtime và tự động vô hiệu hóa cache khi tệp bị sửa đổi (30%) [1], [2], [3].
 3. Cắt khối HDFS nhân bản 2x trên 3 DataNode, tự động khôi phục khi DataNode hỏng và trình bày kiến trúc socket sạch kèm báo cáo thiết kế (25% + 15%) [1], [2], [5].
 
-## 2. Cơ sở lý thuyết & Hình minh họa
+## 2. Cơ sở lý thuyết
 
 Hình 12.1 mô tả lưu đồ quyết định bộ đệm phía Client theo ngữ nghĩa NFS Close-to-Open và kiểm tra hết hạn TTL qua mtime, liên kết trực tiếp với sự kiện WRITE+CLOSE từ Client khác (còn kiến trúc phân mảnh HDFS 2x được minh họa tách biệt ở Hình 12.2) [1], [3], [5]:
 
@@ -71,11 +71,11 @@ Nhật ký Terminal trích từ sample_output.txt xác nhận FileHandle 0x01FE6
 [UNITTEST] test_lab12.py: Ran 2 tests in 0.304s -> OK
 ```
 
-## 6. Bảng đối chiếu Lý thuyết & Thực nghiệm theo từng mốc % Rubric
+## 6. Bảng đối chiếu các tiêu chí của bài tập
 
-Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm cho từng mốc % trong Full Grading Rubric chính thức của Lecture 12 [2]:
+Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 12 [2]:
 
-| Mốc % & Tiêu chí Rubric | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
 |---|---|---|---|
 | 30% — NFS File Handle & VFS Lookup | Tầng VFS & Opaque File Handle không trạng thái cho RPC NFS (Mục 2, Hình 12.1) [1], [3] | LOOKUP '/docs/file.txt' → FH 0x01FE61 & đủ RPC OPEN, GETATTR, READ, WRITE | Đạt |
 | 30% — Close-to-Open Caching & TTL | Ngữ nghĩa Close-to-Open và kiểm tra hết hạn TTL qua mtime (Mục 2) [1], [3] | CLIENT_1 Cache HIT trong 0.35s (0 RPC); sau CLIENT_2 ghi (mtime 17000050) → Invalidate | Đạt |
@@ -84,7 +84,7 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 11 (Distributed File Systems, pp. 495–525).
-[2] Bảng phân công & tiêu chí chấm điểm chính thức: distributed_systems_lab_assignments.xlsx (Group 1 — Lecture 12 Full Grading Rubric).
+[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 12: Distributed File Systems (Lect12_distributed_file_systems.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Sandberg, R., et al. (1985). Sun Network Filesystem. USENIX Summer Conf., 119–130.
 [4] Ghemawat, S., Gobioff, H., & Leung, S. T. (2003). Google File System. ACM SOSP '03, 29–43.
 [5] Shvachko, K., et al. (2010). Hadoop Distributed File System. IEEE MSST '10, 1–10.

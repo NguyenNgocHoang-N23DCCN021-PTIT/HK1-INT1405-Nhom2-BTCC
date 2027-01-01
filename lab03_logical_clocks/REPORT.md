@@ -1,7 +1,7 @@
 # Lab 03: Logical Clock Simulator — Lamport & Vector Clocks
 
 - **Môn học**: INT1405 Hệ thống Phân tán
-- **Bài giảng tham chiếu**: `Lecture 03 — Group 1 Attendance Lab (distributed_systems_lab_assignments.xlsx)`
+- **Bài giảng tham chiếu**: `Lecture 03: Time, Physical Clocks, and Clock Synchronization (Lect03_time_and_synchronization.pdf — GV. Lê Hà Thanh)`
 - **Phân nhóm**: `Group 1 — Attendance Labs`
 - **Giao diện thực thi**: 100% Terminal — Python 3 (dự án độc lập).
 - **Bản Word chuẩn in ấn**: `REPORT_Lab03.docx`
@@ -13,7 +13,7 @@
 2. Cài đặt logic gộp cực đại từng thành phần cho đồng hồ Vector kích thước 3 trên 3 tiến trình P0, P1, P2 (35%) [1], [2], [4].
 3. Đánh giá chính xác toán tử đồng thời (||) để phát hiện xung đột nhân quả và duy trì đồng bộ đa luồng sạch với nhật ký minh bạch (20% + 20%) [1], [2].
 
-## 2. Cơ sở lý thuyết & Hình minh họa
+## 2. Cơ sở lý thuyết
 
 Hình 3.1 trực quan hóa chuỗi cập nhật đồng hồ logic khi truyền thông điệp cùng cây quyết định phân biệt quan hệ nhân quả (a → b) với xung đột song song (a || b) [1], [3], [4]:
 
@@ -64,7 +64,7 @@ Biểu đồ thống kê trong Hình 3.3 trực quan hóa phân bố 37 sự ki�
 Nhật ký Terminal trích từ sample_output.txt trình bày chuỗi sự kiện kiểm chuẩn Phần A, kết quả tổng hợp Phần B, xác minh toán tử nhân quả và 3/3 kiểm thử đơn vị PASS:
 
 ```text
-[PART A] Canonical Rubric Trace (Loaded from sample_events.json)
+[PART A] Canonical Event Trace (Loaded from sample_events.json)
   [P0] LOCAL EVENT   | Lamport: 1 | Vector: [1, 0, 0]
   [P0] SEND MSG to P1| Lamport: 2 | Vector: [2, 0, 0]
   [P1] RECV MSG fr P0| Lamport: 3 | Vector: [2, 1, 0]
@@ -78,11 +78,11 @@ Nhật ký Terminal trích từ sample_output.txt trình bày chuỗi sự kiệ
 [UNITTEST] test_lab03.py: Ran 3 tests in 0.314s -> OK
 ```
 
-## 6. Bảng đối chiếu Lý thuyết & Thực nghiệm theo từng mốc % Rubric
+## 6. Bảng đối chiếu các tiêu chí của bài tập
 
-Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm cho từng mốc % trong Full Grading Rubric chính thức của Lecture 03 [2]:
+Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo cáo thực nghiệm theo từng mốc yêu cầu của bài tập Chương 03 [2]:
 
-| Mốc % & Tiêu chí Rubric | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
+| Mốc % & Tiêu chí bài tập | Cơ sở lý thuyết trình bày | Báo cáo thực nghiệm & Bằng chứng | Đánh giá |
 |---|---|---|---|
 | 25% — Lamport Clock Update Mechanics | Quy tắc tăng LC + 1 & max(LC, t) + 1 cho local/send/recv (Mục 2, Hình 3.1) [1], [3] | Phần A tăng chuẩn 1→5; Phần B đạt cuối P0=10, P1=11, P2=11 (Mục 5) | Đạt |
 | 35% — Vector Clock Merge Logic | Gộp cực đại từng chiều trên mảng 3 phần tử & đẳng cấu nhân quả (Mục 2–3) [1], [4] | Gộp [0,0,1] & [2,2,0] → [2,2,2]; Phần B ra [9,7,1], [7,10,8], [6,8,9] (Hình 3.3) | Đạt |
@@ -91,6 +91,6 @@ Bảng dưới đây đối chiếu 1–1 cả cơ sở lý thuyết và báo c�
 
 ## 7. Tài liệu tham khảo
 [1] Tanenbaum, A. S., & van Steen, M. (2007). Distributed Systems: Principles and Paradigms (2nd ed.). Prentice Hall. Ch. 6 (Sec. 6.2 Logical Clocks, pp. 244–252).
-[2] Bảng phân công & tiêu chí chấm điểm chính thức: distributed_systems_lab_assignments.xlsx (Group 1 — Lecture 03 Full Grading Rubric).
+[2] Lê Hà Thanh (2026). Bài giảng INT1405 – Hệ thống Phân tán, Lecture 03: Time, Physical Clocks, and Clock Synchronization (Lect03_time_and_synchronization.pdf). Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông – Phân viện TP. Hồ Chí Minh.
 [3] Lamport, L. (1978). Time, Clocks, and the Ordering of Events. CACM, 21(7), 558–565.
 [4] Mattern, F. (1989). Virtual Time and Global States. Parallel and Distributed Algorithms, 215–226.
