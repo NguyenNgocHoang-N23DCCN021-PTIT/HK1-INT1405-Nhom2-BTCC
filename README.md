@@ -32,7 +32,7 @@ Kính mời Thầy bấm trực tiếp vào từng thư mục chương để xem
 
 Khi vào bất kỳ thư mục chương nào ở bảng trên, Thầy sẽ thấy đầy đủ các thành phần sau được tổ chức thống nhất:
 
-- **`README.md`**: Hiển thị trực tiếp ngay khi mở thư mục con — chứa đầy đủ **Thông tin (A)** và **Thông tin (B)** (mô tả bài tập thuộc chương nào, tiêu chí chấm điểm, các bước cài đặt & lệnh chạy, và ảnh chụp màn hình chương trình đã chạy).
+- **`README.md`**: Hiển thị trực tiếp ngay khi mở thư mục con — chứa đầy đủ nội dung **Phần (B)** (mô tả bài tập thuộc chương nào, tiêu chí chấm điểm, các bước cài đặt & lệnh chạy, và ảnh chụp màn hình chương trình đã chạy).
 - **Mã nguồn (`*.py`) & Dữ liệu mẫu (`*.json`)**: Chương trình Python 3 chạy hoàn toàn độc lập trên giao diện Terminal (chỉ dùng thư viện chuẩn Python 3, không cần cài thêm gói ngoài) kèm bộ kiểm thử tự động `test_labXX.py`.
 - **Ảnh chụp màn hình (`screenshots/run_output.png`) & Nhật ký chạy (`sample_output.txt`)**: Minh chứng trực tiếp kết quả thực thi `--demo` và kết quả kiểm thử `unittest` (PASS 100%).
 - **Báo cáo thực hành (`REPORT_LabXX.docx`, `REPORT.md`) & Sơ đồ (`figures/`)**: Báo cáo phân tích lý thuyết, kiến trúc, số liệu thực nghiệm và bảng đối chiếu từng mốc tiêu chí chấm điểm.
